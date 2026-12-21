@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trollfatboy.github.io/stacja-albatros/sitemap.xml

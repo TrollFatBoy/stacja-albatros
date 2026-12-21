@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacja Albatros</title>
+<meta name="description" content="Retro pocztówki w stylu sitodruku z miejsc, których nie ma. Codziennie nowe miejsce, mapa wyspy i darmowe tapety na telefon. Postcards from places that don't exist.">
+<meta name="theme-color" content="#1B2447">
+<link rel="canonical" href="https://trollfatboy.github.io/stacja-albatros/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stacja Albatros">
+<meta property="og:title" content="Stacja Albatros · Pocztówki z miejsc, których nie ma">
+<meta property="og:description" content="Codziennie nowe miejsce, którego nie znajdziesz na mapie. Postcards from places that don't exist.">
+<meta property="og:url" content="https://trollfatboy.github.io/stacja-albatros/">
+<meta property="og:image" content="https://trollfatboy.github.io/stacja-albatros/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trzy retro pocztówki Stacji Albatros i napis: Pocztówki z miejsc, których nie ma">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trollfatboy.github.io/stacja-albatros/img/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1B2447;--navy2:#141b38;--amber:#F2A33A;--cream:#F3E9D2;--paper:#fbf5e8;--rust:#B5482A;--green:#2f6b62;--ink:#1B2447}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}img{display:block;max-width:100%}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+html[data-lang=pl] [lang=en]:not(html),html[data-lang=en] [lang=pl]:not(html){display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.fill{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px/1 "Abril Fatface",serif;margin-right:auto;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%}
+nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--amber)}
+.lang{min-height:40px;padding:0 14px;font-size:14px}
+@media(max-width:760px){nav .links{display:none}.brand span{font-size:19px}}
+</style>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Stacja Albatros</span></a>
+ <div class="links">
+  <a href="#mapa"><span lang="pl">Mapa</span><span lang="en">Map</span></a>
+  <a href="#pocztowki"><span lang="pl">Pocztówki</span><span lang="en">Postcards</span></a>
+  <a href="#tapety"><span lang="pl">Tapety</span><span lang="en">Wallpapers</span></a>
+  <a href="#o-stacji"><span lang="pl">O stacji</span><span lang="en">About</span></a>
+ </div>
+ <button class="btn lang" id="lang" type="button" aria-label="Zmień język / Change language">EN</button>
+</div></nav>
+
+<style>
+.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,#F2A33A33,transparent 45%),radial-gradient(#F3E9D214 1px,transparent 1.4px) 0 0/7px 7px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero h1{font-size:clamp(42px,6.4vw,80px);color:var(--cream)}
+.hero .sub{font-size:clamp(20px,2.2vw,26px);color:var(--amber);margin:18px 0 0}
+.hero p.lead{max-width:34em;margin:22px 0 30px;opacity:.9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.stack{position:relative;aspect-ratio:4/5;width:min(100%,430px);justify-self:center}
+.stack .pc{position:absolute;inset:0;box-shadow:0 30px 60px #0007}
+.stack .pc:nth-child(1){transform:rotate(-9deg) translate(-12%,4%) scale(.9);filter:brightness(.7)}
+.stack .pc:nth-child(2){transform:rotate(7deg) translate(12%,2%) scale(.92);filter:brightness(.8)}
+.stack .pc:nth-child(3){transform:rotate(-1.5deg)}
+.stamp{position:absolute;right:-6px;top:-18px;z-index:3;background:var(--rust);color:var(--cream);font:15px/1.2 "Playfair Display",serif;font-style:italic;padding:12px 16px;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;transform:rotate(10deg);box-shadow:0 8px 20px #0006}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px}.stack{width:min(80%,380px);margin-top:10px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <h1><span lang="pl">Pocztówki z miejsc, których nie ma</span><span lang="en">Postcards from places that don't exist</span></h1>
+  <p class="sub it"><span lang="pl">Postcards from places that don't exist</span><span lang="en">Pocztówki z miejsc, których nie ma</span></p>
+  <p class="lead"><span lang="pl">Codziennie o 19:00 nowe miejsce, którego nie znajdziesz na żadnej mapie. W każdą sobotę rano darmowa tapeta na telefon. Na każdej pocztówce ukrywa się mały albatros.</span><span lang="en">A new place every day at 7 pm that you won't find on any map. A free phone wallpaper every Saturday morning. A small albatross hides on every postcard.</span></p>
+  <div class="cta">
+   <a class="btn fill" href="#mapa"><span lang="pl">Zobacz mapę</span><span lang="en">See the map</span></a>
+   <a class="btn" href="https://www.instagram.com/stacja.albatros/">Instagram</a>
+  </div>
+ </div>
+ <div class="stack" id="heroStack"></div>
+</div></header>
+
+<style>
+.facts{background:var(--rust);color:var(--cream)}
+.facts .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;padding-top:18px;padding-bottom:18px}
+.facts b{font:30px/1 "Abril Fatface",serif;margin-right:8px}
+</style>
+<section class="facts"><div class="wrap">
+ <div><b id="nCards">24</b><span lang="pl">pocztówek</span><span lang="en">postcards</span></div>
+ <div><b>19:00</b><span lang="pl">nowa pocztówka codziennie</span><span lang="en">new postcard daily</span></div>
+ <div><b>9:00</b><span lang="pl">tapeta w każdą sobotę</span><span lang="en">wallpaper every Saturday</span></div>
+</div></section>
+
+<style>
+.map{background:var(--navy2);color:var(--cream)}
+.tour{position:relative;height:calc(var(--steps,24)*40vh + 100vh - 64px)}
+.stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.stage-in{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding-top:18px;padding-bottom:18px}
+.viewport{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#1B2447;box-shadow:0 30px 70px #000a;isolation:isolate}
+.atlas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform 1s cubic-bezier(.65,0,.25,1);background:#1B2447}
+.atlas>img{width:100%;height:100%;display:block}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snow::after{content:"";position:absolute;inset:-100% 0 0;pointer-events:none;background:radial-gradient(#fbf5e8 1.2px,transparent 1.8px) 0 0/46px 46px,radial-gradient(#fbf5e8cc 1px,transparent 1.6px) 23px 17px/71px 71px;opacity:.5;animation:snow 14s linear infinite}
+@keyframes snow{to{transform:translateY(50%)}}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 50%,transparent 38%,#0a0f2a99 100%);opacity:0;transition:opacity .8s}
+.zoomed .vig{opacity:1}
+.pin{position:absolute;z-index:2;translate:-50% -50%;scale:var(--inv,1);width:34px;height:34px;border-radius:50%;border:3px solid var(--cream);background:var(--rust);color:var(--cream);font:16px/1 "Abril Fatface",serif;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 12px #0009;transition:scale 1s cubic-bezier(.65,0,.25,1),opacity .5s,background .3s,transform .15s}
+.zoomed .pin:not(.on){opacity:.5}
+.pin:hover,.pin:focus-visible{transform:scale(1.18);z-index:4;opacity:1!important}
+.pin>span{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--cream);color:var(--navy);font:italic 15px/1 "Playfair Display",serif;padding:7px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 12px #0006}
+.pin:hover>span,.pin:focus-visible>span,.pin.on>span{opacity:1}
+.pin.on{background:var(--amber);color:var(--navy);z-index:5}
+.pin.on::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--amber);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+.panel{align-self:center;display:flex;flex-direction:column;gap:18px;min-height:0;max-height:100%}
+.pbody>*{animation:rise .5s both}
+.pbody>*:nth-child(2){animation-delay:.05s}.pbody>*:nth-child(3){animation-delay:.1s}.pbody>*:nth-child(4){animation-delay:.15s}.pbody>*:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h2{font-size:clamp(34px,4.6vw,52px)}
+.panel .intro{opacity:.9;margin:14px 0 0;max-width:34em}
+.hint{margin:22px 0 0;display:flex;align-items:center;gap:12px;color:var(--amber);font:italic 19px/1.3 "Playfair Display",serif}
+.hint i{font-style:normal;display:inline-block;animation:bob 1.4s ease-in-out infinite;font-size:26px}
+@keyframes bob{50%{transform:translateY(7px)}}
+.skip{display:inline-block;margin-top:18px;font-size:15px;opacity:.75}
+.cs .no{color:var(--amber);font-size:22px;display:flex;gap:12px;align-items:baseline}
+.cs .no small{font:15px Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;opacity:.7}
+.cs .thumb{all:unset;cursor:pointer;display:block;margin-top:12px;width:clamp(150px,calc((100svh - 430px)*.8),300px)}
+.cs .thumb .pc{box-shadow:0 18px 36px #0008;transform:rotate(-1.5deg);transition:transform .25s}
+.cs .thumb:hover .pc{transform:rotate(0) scale(1.02)}
+.cs .thumb:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.cs h3{font-size:clamp(28px,3.4vw,40px);margin-top:16px;color:var(--cream)}
+.cs .lead{font:400 17px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;margin:10px 0 16px;max-width:30em;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;padding:0 4px;border-radius:50%;display:grid;place-items:center;font:13px/1 "Abril Fatface",serif;background:#ffffff14;color:var(--cream);transition:background .25s,color .25s}
+.chips button:hover,.chips button:focus-visible{background:#ffffff33}
+.chips button.on{background:var(--amber);color:var(--navy)}
+.count{display:none;font:15px/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;opacity:.7}
+@media(max-width:900px){
+ .stage-in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding-top:12px;padding-bottom:12px}
+ .pin{width:28px;height:28px;font-size:13px;border-width:2px}
+ .pin>span{font-size:13px;padding:6px 9px}
+ .panel{align-self:end;gap:10px}
+ .panel h2{font-size:30px}.panel .intro{font-size:15px;margin-top:8px}.hint{margin-top:12px;font-size:17px}
+ .cs{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:start}
+ .cs .no{grid-column:2;font-size:18px}
+ .cs .thumb{grid-column:1;grid-row:1/span 3;width:96px;margin-top:0}
+ .cs h3{grid-column:2;font-size:24px;margin-top:2px}
+ .cs .lead{grid-column:2;font-size:15px;margin:6px 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .cs .btn{grid-column:1/-1;min-height:44px}
+ .chips{display:none}.count{display:block}
+}
+</style>
+<section class="map" id="mapa"><div class="tour" id="tour"><div class="stage" id="stage"><div class="wrap stage-in">
+ <div class="viewport" id="vp"><div class="atlas" id="atlas"><img src="img/mapa.jpg" alt="Ilustrowana mapa zaśnieżonej wyspy z miejscami z pocztówek"><div class="snow"></div></div><div class="vig"></div></div>
+ <div class="panel" id="panel"><div class="pbody" id="pbody"></div><div class="chips" id="chips" role="group" aria-label="Pocztówki"></div><div class="count" id="count"></div></div>
+</div></div></div></section>
+
+<style>
+.sec{padding:72px 0}
+.sec h2{font-size:clamp(34px,4.6vw,52px)}
+.sec .intro{max-width:40em;margin:12px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:28px}
+.card{display:block;perspective:1400px}
+.flip{position:relative;aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.1,.2,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .25s}
+.card:not(.flipped) .front:hover{transform:translateY(-4px) rotate(-.6deg)}
+.front:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.front .pc{position:absolute;inset:0}
+.back{transform:rotateY(180deg);container-type:inline-size;background:var(--paper);box-shadow:0 10px 24px #1b244733;border:1px solid #1b24471f;color:var(--navy);cursor:pointer}
+.bi{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqi 7cqi 6cqi;background-image:repeating-linear-gradient(transparent 0 calc(5.4cqi*1.45 - 1px),#1b244714 calc(5.4cqi*1.45 - 1px) calc(5.4cqi*1.45))}
+.back .top{display:flex;justify-content:space-between;align-items:flex-start;gap:4cqi}
+.back .no{font:italic 500 6cqi/1.1 "Playfair Display",serif;color:var(--rust)}
+.back .no small{display:block;font:400 4.2cqi/1.3 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);opacity:.65;margin-top:1cqi}
+.stamp2{flex:none;width:17cqi;aspect-ratio:4/5;padding:1.6cqi;background:var(--cream);outline:1px dashed #b5482a99;outline-offset:-1px;display:grid;place-items:center;transform:rotate(3deg);box-shadow:0 0 0 1.2cqi var(--paper),0 0 0 1.6cqi #b5482a55}
+.stamp2 img{width:100%;border-radius:50%}
+.back h4{font:400 7.2cqi/1.1 "Abril Fatface",serif;margin:5cqi 0 0}
+.back p{font:400 4.8cqi/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;margin:3cqi 0 0;overflow:hidden}
+.back .acts{margin-top:auto;display:flex;gap:2.5cqi;align-items:center;justify-content:space-between}
+.back .more{all:unset;box-sizing:border-box;cursor:pointer;background:var(--amber);color:var(--navy);font:600 4.4cqi/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;padding:3cqi 4.4cqi;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.back .more:hover{background:#f6b657}
+.back .more:focus-visible,.back .turn:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.back .turn{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:6cqi;color:var(--rust);border-radius:50%}
+.back .turn:hover{background:#b5482a1a}
+.hov .back .turn{display:none}
+.hov .back{cursor:default}
+.pc{position:relative;container-type:inline-size;aspect-ratio:4/5;background:var(--paper);box-shadow:0 10px 24px #1b244733}
+.pc img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:6%;right:6%;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--navy);line-height:1.1}
+.cap strong{font:400 6.4cqi/1.08 "Abril Fatface",serif}
+.cap em{font:italic 500 4.8cqi/1.2 "Playfair Display",serif;color:var(--rust);margin-top:.6cqi}
+.meta{display:flex;justify-content:space-between;font-size:14px;margin-top:10px;opacity:.75}
+</style>
+<section class="sec" id="pocztowki"><div class="wrap">
+ <h2><span lang="pl">Wszystkie pocztówki</span><span lang="en">All postcards</span></h2>
+ <p class="intro"><span lang="pl">Numeracja idzie w kolejności publikacji. Najedź na kartkę (na telefonie: dotknij), a odwróci się i pokaże opis miejsca. Przycisk na odwrocie otwiera pełną historię i ciekawostkę.</span><span lang="en">Numbered in order of publication. Hover over a card (tap on a phone) and it flips over to show the description. The button on the back opens the full story and fun fact.</span></p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.walls{background:var(--paper);color:var(--ink)}
+.walls .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.walls .intro{opacity:1}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end}
+.phone{border-radius:28px;padding:8px;background:#0c1126;box-shadow:0 24px 40px #0008}
+.phone img,.phone .next{border-radius:21px;aspect-ratio:9/16;width:100%;object-fit:cover}
+.phone .next{display:grid;place-items:center;text-align:center;padding:14px;background:repeating-linear-gradient(135deg,#232c55 0 10px,#1f2850 10px 20px);font:italic 17px/1.3 "Playfair Display",serif;color:var(--amber)}
+.phones figure{margin:0}.phones figcaption{font-size:14px;margin-top:10px;text-align:center}
+.phones figure:nth-child(2){transform:translateY(-24px)}
+.walls .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.note{font-size:14px;opacity:.75;margin-top:16px}
+@media(max-width:860px){.walls .wrap{grid-template-columns:1fr}.phones{gap:12px}}
+</style>
+<section class="sec walls" id="tapety"><div class="wrap">
+ <div>
+  <h2><span lang="pl">Tapeta tygodnia</span><span lang="en">Wallpaper of the week</span></h2>
+  <p class="intro"><span lang="pl">W każdą sobotę o 9:00 jedna pocztówka trafia na Twój ekran. Za darmo, w pełnej jakości, w proporcjach telefonu.</span><span lang="en">Every Saturday at 9 am one postcard lands on your screen. Free, full size, made for phones.</span></p>
+  <div class="cta">
+   <a class="btn fill" href="https://drive.google.com/drive/folders/1XGFArH0_i6Sv74_-WAz_jagmS-uI6gWH"><span lang="pl">Pobierz tapety</span><span lang="en">Download wallpapers</span></a>
+  </div>
+  <p class="note"><span lang="pl">Otwiera się folder Google Drive. Na Instagramie napisz TAPETA pod postem, a link przyjdzie w wiadomości.</span><span lang="en">Opens a Google Drive folder. On Instagram, comment WALLPAPER under the post and the link lands in your DMs.</span></p>
+ </div>
+ <div class="phones">
+  <figure><div class="phone"><img src="img/t01.jpg" alt="Tapeta: Księżyc nad wzgórzami" loading="lazy"></div><figcaption>01 · <span lang="pl">Księżyc nad wzgórzami</span><span lang="en">Moon over the hills</span></figcaption></figure>
+  <figure><div class="phone"><img src="img/t02.jpg" alt="Tapeta: Latarnia w śniegu" loading="lazy"></div><figcaption>02 · <span lang="pl">Latarnia w śniegu</span><span lang="en">Lamp in the snow</span></figcaption></figure>
+  <figure><div class="phone"><img src="img/t03.jpg" alt="Tapeta: Okno na zimowy las" loading="lazy"></div><figcaption>03 · <span lang="pl">Okno na zimowy las</span><span lang="en">Window onto the winter forest</span></figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+.nl{background:var(--green);color:var(--cream)}
+.nl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.nl form{display:flex;flex-wrap:wrap;gap:10px}
+.nl input{flex:1 1 220px;min-height:50px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--navy);padding:0 20px;font:16px Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.nl .msg{flex-basis:100%;margin:6px 0 0;min-height:1.5em;font-style:italic}
+@media(max-width:860px){.nl .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec nl" id="newsletter"><div class="wrap">
+ <div>
+  <h2><span lang="pl">Pocztówka do skrzynki</span><span lang="en">A postcard in your inbox</span></h2>
+  <p class="intro"><span lang="pl">Raz w tygodniu list ze stacji: nowe miejsca, ich historie i tapeta, zanim pojawi się na Instagramie.</span><span lang="en">Once a week, a letter from the station: new places, their stories and the wallpaper before it reaches Instagram.</span></p>
+ </div>
+ <form id="nl" method="post" target="_blank">
+  <label for="email" class="sr" style="position:absolute;left:-9999px">E-mail</label>
+  <input id="email" name="email" type="email" required placeholder="twoj@email.pl" autocomplete="email">
+  <button class="btn fill" type="submit"><span lang="pl">Zapisz mnie</span><span lang="en">Sign me up</span></button>
+  <p class="msg" id="nlMsg" aria-live="polite"></p>
+ </form>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about .logo{width:min(100%,360px);justify-self:center;border-radius:50%;box-shadow:0 20px 40px #1b244744}
+.steps{display:grid;gap:14px;margin-top:26px}
+.steps div{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:baseline;border-top:1px solid #1b244726;padding-top:12px}
+.steps b{font:24px/1 "Abril Fatface",serif;color:var(--rust)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.about .logo{width:220px}}
+</style>
+<section class="sec about" id="o-stacji"><div class="wrap">
+ <img class="logo" src="img/logo.png" alt="Logo Stacji Albatros: albatros na tle księżyca" loading="lazy">
+ <div>
+  <h2><span lang="pl">O stacji</span><span lang="en">About the station</span></h2>
+  <p class="intro"><span lang="pl">Stacja Albatros to przystanek dla wszystkich, którzy lubią podróżować palcem po mapie. Każda pocztówka pokazuje miejsce, które mogłoby istnieć: stację w górach, latarnię na końcu świata, las pełen lampionów. Ilustracje powstają z pomocą AI, w stylu dawnego sitodruku.</span><span lang="en">Stacja Albatros is a stop for everyone who likes travelling with a finger on a map. Each postcard shows a place that could exist: a mountain station, a lighthouse at the end of the world, a forest full of lanterns. The illustrations are made with AI, in the style of old screen prints.</span></p>
+  <div class="steps">
+   <div><b>19:00</b><span lang="pl">nowa pocztówka, codziennie na Instagramie</span><span lang="en">a new postcard, every day on Instagram</span></div>
+   <div><b><span lang="pl">sob</span><span lang="en">Sat</span> 9:00</b><span lang="pl">darmowa tapeta tygodnia</span><span lang="en">a free wallpaper of the week</span></div>
+   <div><b><img src="img/logo.png" alt="" style="width:34px;height:34px;border-radius:50%"></b><span lang="pl">albatros ukryty na każdej kartce</span><span lang="en">an albatross hidden on every card</span></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+footer{background:var(--navy2);color:var(--cream);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
+footer .it{color:var(--amber);font-size:20px}
+footer small{opacity:.65}
+</style>
+<footer><div class="wrap">
+ <div class="it"><span lang="pl">Do zobaczenia na następnej stacji.</span><span lang="en">See you at the next stop.</span></div>
+ <a class="btn" href="https://www.instagram.com/stacja.albatros/">@stacja.albatros</a>
+ <small>© 2026 Stacja Albatros</small>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--cream);color:var(--ink);width:min(980px,96vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#0d1230e6}
+.lb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;padding:26px}
+.lb .pc{box-shadow:0 14px 30px #1b244744}
+.lb h3{font-size:clamp(28px,3.4vw,40px);margin-top:6px}
+.lb .no{color:var(--rust);font-size:20px}
+.lb p{margin:14px 0 0}
+.lb .lead{font:500 18px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.lb h4{font:400 20px/1.2 "Abril Fatface",serif;margin:22px 0 0}
+.fact{background:#ead9b6;border-radius:14px;padding:16px 18px;margin-top:22px}
+.fact h4{margin:0;color:var(--rust)}.fact p{margin:8px 0 0}
+.lb .nav{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.x{position:sticky;top:8px;float:right;margin:8px 8px -56px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:var(--cream);font-size:22px;cursor:pointer}
+@media(max-width:760px){.lb{grid-template-columns:1fr;padding:16px}}
+</style>
+<dialog id="dlg" aria-label="Pocztówka">
+ <button class="x" id="close" type="button" aria-label="Zamknij">×</button>
+ <div class="lb">
+  <div class="pc" id="dImg"></div>
+  <div>
+   <div class="no it" id="dNo"></div>
+   <h3 id="dTitle"></h3>
+   <p class="lead" id="dLead"></p>
+   <h4><span lang="pl">Historia miejsca</span><span lang="en">The story</span></h4>
+   <p id="dHist"></p>
+   <div class="fact"><h4><span lang="pl">Prawdziwa ciekawostka</span><span lang="en">A true story from our world</span></h4><p id="dFact"></p></div>
+   <p class="meta" id="dDate"></p>
+   <div class="nav">
+    <button class="btn" id="prev" type="button">← <span lang="pl">Poprzednia</span><span lang="en">Previous</span></button>
+    <button class="btn" id="next" type="button"><span lang="pl">Następna</span><span lang="en">Next</span> →</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+
+<script src="pocztowki.js"></script>
+<script>
+{
+const P=(window.POCZTOWKI||[]).map(p=>({...p,src:`img/p${String(p.n).padStart(2,"0")}.jpg`}));
+const NEWSLETTER_USER=""; /* nazwa konta Buttondown, np. "stacjaalbatros" */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=()=>document.documentElement.dataset.lang||"pl";
+const pc=(p,lazy=true)=>`<img src="${p.src}" alt="${esc(p.pl)}" ${lazy?'loading="lazy"':''}><div class="cap" style="top:${p.bar}%"><strong><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></strong><em>No. ${p.n}</em></div>`;
+
+const order=[...P].reverse();
+document.getElementById("grid").innerHTML=order.map(p=>`<div class="card" data-n="${p.n}"><div class="flip"><button class="face front" type="button" aria-label="No. ${p.n} ${esc(p.pl)}: odwróć pocztówkę / flip the postcard"><div class="pc">${pc(p)}</div></button><div class="face back" inert><div class="bi"><div class="top"><div class="no">No. ${p.n}<small>${esc(p.d)}.2026</small></div><div class="stamp2"><img src="img/logo.png" alt="" loading="lazy"></div></div><h4><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h4><p><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><div class="acts"><button class="more" type="button" data-open="${p.n}"><span lang="pl">Historia i ciekawostka →</span><span lang="en">Story and fun fact →</span></button><button class="turn" type="button" aria-label="Odwróć z powrotem / flip back">↺</button></div></div></div></div><div class="meta"><span>No. ${p.n}</span><span>${esc(p.d)}</span></div></div>`).join("");
+document.getElementById("nCards").textContent=P.length;
+const last=P.length;
+document.getElementById("heroStack").innerHTML=[P[last-3],P[last-2],P[last-1]].map((p,i)=>`<div class="pc">${pc(p,false)}</div>`).join("")+`<div class="stamp"><span lang="pl">Najnowsza<br>No. ${last}</span><span lang="en">Latest<br>No. ${last}</span></div>`;
+document.querySelector("#heroStack .pc:nth-child(3)").style.cursor="pointer";
+document.querySelector("#heroStack .pc:nth-child(3)").addEventListener("click",()=>open(last));
+
+const dlg=document.getElementById("dlg");let cur=0;
+function fill(n){
+ const p=P.find(x=>x.n===n);if(!p)return;cur=n;
+ document.getElementById("dImg").innerHTML=pc(p,false);
+ document.getElementById("dNo").textContent="No. "+p.n;
+ document.getElementById("dTitle").innerHTML=`<span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span>`;
+ const l=L();
+ document.getElementById("dLead").textContent=l==="pl"?p.opis_pl:p.opis_en;
+ document.getElementById("dHist").textContent=l==="pl"?p.hist_pl:p.hist_en;
+ document.getElementById("dFact").textContent=l==="pl"?p.fakt_pl:p.fakt_en;
+ document.getElementById("dDate").innerHTML=`<span><span lang="pl">Opublikowana</span><span lang="en">Published</span> ${esc(p.d)}.2026</span>`;
+ document.getElementById("prev").disabled=n<=1;document.getElementById("next").disabled=n>=last;
+ if(location.hash!=="#no-"+n)history.replaceState(null,"","#no-"+n);
+}
+function open(n){fill(n);if(!dlg.open)dlg.showModal()}
+function close(){dlg.close()}
+dlg.addEventListener("close",()=>{if(location.hash.startsWith("#no-"))history.replaceState(null,"","#pocztowki")});
+const HOVER=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function flipCard(c,on,focus=true){
+ if(c.classList.contains("flipped")===on)return;
+ c.classList.toggle("flipped",on);
+ c.querySelector(".back").inert=!on;c.querySelector(".front").inert=on;
+ if(focus)c.querySelector(on?(HOVER?".more":".turn"):".front").focus({preventScroll:true});
+}
+const grid=document.getElementById("grid");
+if(HOVER){
+ document.documentElement.classList.add("hov");
+ grid.querySelectorAll(".card").forEach(c=>{
+  let t=0;
+  c.addEventListener("mouseenter",()=>{clearTimeout(t);t=setTimeout(()=>flipCard(c,true,false),110)});
+  c.addEventListener("mouseleave",()=>{clearTimeout(t);t=setTimeout(()=>flipCard(c,false,false),150)});
+  c.addEventListener("focusout",e=>{if(!c.contains(e.relatedTarget)&&!c.matches(":hover"))flipCard(c,false,false)});
+ });
+}
+grid.addEventListener("click",e=>{
+ const c=e.target.closest(".card");if(!c)return;
+ const more=e.target.closest(".more");if(more){open(+more.dataset.open);return}
+ if(HOVER&&e.detail>0)return; // myszka: obraca najechanie, klik nic nie robi
+ flipCard(c,!c.classList.contains("flipped"));
+});
+document.getElementById("close").addEventListener("click",close);
+dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
+document.getElementById("prev").addEventListener("click",()=>fill(cur-1));
+document.getElementById("next").addEventListener("click",()=>fill(cur+1));
+document.addEventListener("keydown",e=>{if(!dlg.open)return;if(e.key==="ArrowLeft"&&cur>1)fill(cur-1);if(e.key==="ArrowRight"&&cur<last)fill(cur+1)});
+const route=()=>{const m=location.hash.match(/^#no-(\d+)$/);if(m)open(+m[1])};
+window.addEventListener("hashchange",route);route();
+
+const atlas=document.getElementById("atlas"),tour=document.getElementById("tour"),stage=document.getElementById("stage"),vp=document.getElementById("vp"),pbody=document.getElementById("pbody"),chipsEl=document.getElementById("chips"),countEl=document.getElementById("count");
+const N=P.length,NAV=64,ASPECT=2336/1744;
+tour.style.setProperty("--steps",N+1);
+atlas.insertAdjacentHTML("beforeend",P.map(p=>`<button class="pin" type="button" data-n="${p.n}" style="left:${p.x}%;top:${p.y}%" aria-label="No. ${p.n} ${esc(p.pl)}">${p.n}<span><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></span></button>`).join(""));
+chipsEl.innerHTML=P.map(p=>`<button type="button" data-n="${p.n}" aria-label="No. ${p.n} ${esc(p.pl)}">${p.n}</button>`).join("");
+const introHTML=`<h2><span lang="pl">Mapa krainy, której nie ma</span><span lang="en">Map of a land that doesn't exist</span></h2><p class="intro"><span lang="pl">Wszystkie pocztówki leżą na jednej wyspie. Przewijaj w dół, a mapa przeniesie Cię od nr 1 do nr ${N}, w kolejności publikacji. Pinezkę można też kliknąć.</span><span lang="en">All the postcards lie on one island. Scroll down and the map will take you from no. 1 to no. ${N}, in order of publication. You can also tap a pin.</span></p><p class="hint"><i>↓</i><span lang="pl">Przewijaj, żeby ruszyć w drogę</span><span lang="en">Scroll to start the journey</span></p><a class="skip" href="#pocztowki"><span lang="pl">Pomiń mapę, przejdź do pocztówek</span><span lang="en">Skip the map, go to the postcards</span></a>`;
+const cardHTML=p=>`<div class="cs"><div class="no it">No. ${p.n}<small>${esc(p.d)}.2026</small></div><button class="thumb" type="button" data-open="${p.n}" aria-label="No. ${p.n} ${esc(p.pl)}"><div class="pc">${pc(p,false)}</div></button><h3><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h3><p class="lead"><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><button class="btn fill" type="button" data-open="${p.n}"><span lang="pl">Czytaj historię miejsca</span><span lang="en">Read the story</span></button></div>`;
+let step=-1,geo={vw:0,vh:0,w:0,h:0};
+function camera(i){
+ const {vw,vh,w,h}=geo;if(!vw)return;let s=1,tx=(vw-w)/2,ty=(vh-h)/2;
+ if(i>0){
+  const p=P[i-1];s=vw<600?2.7:2.3;const W=w*s,H=h*s;
+  tx=vw/2-p.x/100*W;ty=vh/2-p.y/100*H;
+  tx=W>vw?Math.min(0,Math.max(vw-W,tx)):(vw-W)/2;
+  ty=H>vh?Math.min(0,Math.max(vh-H,ty)):(vh-H)/2;
+ }
+ atlas.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ atlas.style.setProperty("--inv",1/s);
+ vp.classList.toggle("zoomed",i>0);
+}
+function layout(){
+ const vw=vp.clientWidth,vh=vp.clientHeight,w=Math.min(vw*.97,vh*.97/ASPECT);
+ geo={vw,vh,w,h:w*ASPECT};atlas.style.width=geo.w+"px";atlas.style.height=geo.h+"px";
+ const t=atlas.style.transition;atlas.style.transition="none";camera(Math.max(step,0));atlas.getBoundingClientRect();atlas.style.transition=t;
+}
+function setStep(i){
+ step=i;camera(i);
+ pbody.innerHTML=i===0?introHTML:cardHTML(P[i-1]);
+ atlas.querySelectorAll(".pin").forEach(b=>b.classList.toggle("on",+b.dataset.n===i));
+ chipsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n===i));
+ countEl.textContent=i===0?"":`${i} / ${N}`;
+}
+function jump(i){
+ const top=tour.getBoundingClientRect().top+scrollY,span=tour.offsetHeight-stage.offsetHeight;
+ scrollTo({top:top-NAV+(i+.5)/(N+1)*span,behavior:"instant"});
+}
+let raf=0;
+function onScroll(){
+ if(raf)return;
+ raf=requestAnimationFrame(()=>{raf=0;
+  const top=tour.getBoundingClientRect().top,span=tour.offsetHeight-stage.offsetHeight;
+  const p=Math.min(Math.max((NAV-top)/span,0),.9999),i=Math.floor(p*(N+1));
+  if(i!==step)setStep(i);
+ });
+}
+atlas.addEventListener("click",e=>{const b=e.target.closest(".pin");if(b)jump(+b.dataset.n)});
+chipsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)jump(+b.dataset.n)});
+pbody.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)open(+b.dataset.open)});
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",()=>{layout();onScroll()});
+layout();setStep(0);onScroll();
+if("ResizeObserver" in window)new ResizeObserver(()=>{if(vp.clientWidth!==geo.vw||vp.clientHeight!==geo.vh)layout()}).observe(vp);
+
+const nl=document.getElementById("nl"),nlMsg=document.getElementById("nlMsg");
+if(NEWSLETTER_USER)nl.action="https://buttondown.com/api/emails/embed-subscribe/"+encodeURIComponent(NEWSLETTER_USER);
+nl.addEventListener("submit",e=>{
+ if(!NEWSLETTER_USER){e.preventDefault();nlMsg.textContent=L()==="pl"?"Zapisy jeszcze nie ruszyły. Do tego czasu nowe pocztówki znajdziesz na Instagramie @stacja.albatros.":"Sign-ups aren't open yet. Until then, find new postcards on Instagram @stacja.albatros.";}
+ else nlMsg.textContent=L()==="pl"?"Sprawdź skrzynkę i potwierdź zapis.":"Check your inbox to confirm.";
+});
+
+const lb=document.getElementById("lang");
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;lb.textContent=l==="pl"?"EN":"PL";if(dlg.open)fill(cur);try{localStorage.setItem("sa-lang",l)}catch(e){}};
+let saved="pl";try{saved=localStorage.getItem("sa-lang")||(navigator.language.startsWith("pl")?"pl":"en")}catch(e){}
+setLang(saved);
+lb.addEventListener("click",()=>setLang(document.documentElement.dataset.lang==="pl"?"en":"pl"));
+}
+</script>
+</body>
+</html>
