@@ -110,10 +110,10 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
 .stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
 .stage-in{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding-top:18px;padding-bottom:18px}
 .viewport{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#1B2447;box-shadow:0 30px 70px #000a;isolation:isolate}
-.atlas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform 1s cubic-bezier(.65,0,.25,1);background:#1B2447}
+.atlas{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.25,1);background:#1B2447}
 .atlas>img{width:100%;height:100%;display:block}
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.snow::after{content:"";position:absolute;inset:-100% 0 0;pointer-events:none;background:radial-gradient(#fbf5e8 1.2px,transparent 1.8px) 0 0/46px 46px,radial-gradient(#fbf5e8cc 1px,transparent 1.6px) 23px 17px/71px 71px;opacity:.5;animation:snow 14s linear infinite}
+.snow::after{content:"";position:absolute;inset:-100% 0 0;pointer-events:none;background:radial-gradient(#fbf5e8 2.6px,transparent 3.6px) 0 0/106px 106px,radial-gradient(#fbf5e8cc 2.2px,transparent 3.2px) 53px 39px/163px 163px;opacity:.5;animation:snow 14s linear infinite}
 @keyframes snow{to{transform:translateY(50%)}}
 .vig{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 50%,transparent 38%,#0a0f2a99 100%);opacity:0;transition:opacity .8s}
 .zoomed .vig{opacity:1}
@@ -164,7 +164,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
 }
 </style>
 <section class="map" id="mapa"><div class="tour" id="tour"><div class="stage" id="stage"><div class="wrap stage-in">
- <div class="viewport" id="vp"><div class="atlas" id="atlas"><img src="img/mapa.jpg" alt="Ilustrowana mapa zaśnieżonej wyspy z miejscami z pocztówek"><div class="snow"></div></div><div class="vig"></div></div>
+ <div class="viewport" id="vp"><div class="atlas" id="atlas"><img id="mapImg" src="img/mapa.jpg" alt="Ilustrowana mapa zaśnieżonej wyspy z miejscami z pocztówek"><div class="snow"></div></div><div class="vig"></div></div>
  <div class="panel" id="panel"><div class="pbody" id="pbody"></div><div class="chips" id="chips" role="group" aria-label="Pocztówki"></div><div class="count" id="count"></div></div>
 </div></div></div></section>
 
@@ -181,21 +181,46 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
 .card:not(.flipped) .front:hover{transform:translateY(-4px) rotate(-.6deg)}
 .front:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 .front .pc{position:absolute;inset:0}
-.back{transform:rotateY(180deg);container-type:inline-size;background:var(--paper);box-shadow:0 10px 24px #1b244733;border:1px solid #1b24471f;color:var(--navy);cursor:pointer}
-.bi{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqi 7cqi 6cqi;background-image:repeating-linear-gradient(transparent 0 calc(5.4cqi*1.45 - 1px),#1b244714 calc(5.4cqi*1.45 - 1px) calc(5.4cqi*1.45))}
-.back .top{display:flex;justify-content:space-between;align-items:flex-start;gap:4cqi}
-.back .no{font:italic 500 6cqi/1.1 "Playfair Display",serif;color:var(--rust)}
-.back .no small{display:block;font:400 4.2cqi/1.3 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);opacity:.65;margin-top:1cqi}
-.stamp2{flex:none;width:17cqi;aspect-ratio:4/5;padding:1.6cqi;background:var(--cream);outline:1px dashed #b5482a99;outline-offset:-1px;display:grid;place-items:center;transform:rotate(3deg);box-shadow:0 0 0 1.2cqi var(--paper),0 0 0 1.6cqi #b5482a55}
-.stamp2 img{width:100%;border-radius:50%}
-.back h4{font:400 7.2cqi/1.1 "Abril Fatface",serif;margin:5cqi 0 0}
-.back p{font:400 4.8cqi/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;margin:3cqi 0 0;overflow:hidden}
-.back .acts{margin-top:auto;display:flex;gap:2.5cqi;align-items:center;justify-content:space-between}
-.back .more{all:unset;box-sizing:border-box;cursor:pointer;background:var(--amber);color:var(--navy);font:600 4.4cqi/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;padding:3cqi 4.4cqi;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.card{position:relative;z-index:0;transition:z-index 0s .85s}
+.card.flipped{z-index:5;transition:z-index 0s}
+.back{transform:rotateY(180deg);container-type:inline-size;color:var(--navy);cursor:pointer;background:#efe1c2 url(img/papier.jpg) center/cover;box-shadow:0 10px 24px #1b244740;right:auto;left:var(--bl,-43.75%);width:187.5%}
+.bk{position:absolute;inset:0;display:grid;grid-template-columns:56% 44%}
+.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;aspect-ratio:3/10;background:url(img/motyw.webp) left center/100% 100%;opacity:.82;pointer-events:none}
+.bk::after{content:"";position:absolute;left:56%;top:8%;bottom:8%;width:max(1.5px,.34cqi);background:var(--green)}
+.msg{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4.4cqi 2.6cqi 4.2cqi 18.5cqi}
+.back .no{font:italic 500 3.4cqi/1.1 "Playfair Display",serif;color:var(--rust)}
+.back .no small{font:400 2.3cqi/1.3 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);opacity:.7;margin-left:1.2cqi}
+.back h4{font:400 4.5cqi/1.08 "Abril Fatface",serif;margin:2cqi 0 0;text-wrap:balance}
+.back p{font:400 2.55cqi/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;margin:1.7cqi 0 0}
+.back .more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:auto;background:var(--amber);color:var(--navy);font:600 2.4cqi/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 3cqi;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .back .more:hover{background:#f6b657}
 .back .more:focus-visible,.back .turn:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-.back .turn{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:6cqi;color:var(--rust);border-radius:50%}
-.back .turn:hover{background:#b5482a1a}
+.adr{position:relative}
+.znaczek{position:absolute;right:4cqi;top:3.6cqi;width:16.5cqi;transform:rotate(1.6deg);filter:drop-shadow(0 .3cqi .4cqi #1b244755)}
+.znaczek img{width:100%}
+.stempel{position:absolute;right:12.5cqi;top:4.6cqi;width:25cqi;overflow:visible;transform:rotate(-9deg);mix-blend-mode:multiply;opacity:.8;pointer-events:none}
+.stempel text{font-family:Poppins,sans-serif;font-weight:600;fill:var(--navy)}
+.do{position:absolute;left:3.4cqi;right:4cqi;bottom:5cqi}
+.do b{display:block;font:400 2.5cqi/1 "Abril Fatface",serif;letter-spacing:.09em;text-transform:uppercase;color:#6d3420}
+.do ol{list-style:none;margin:.4cqi 0 0;padding:0}
+.do li{height:6.7cqi;display:flex;align-items:flex-end;padding:0 .6cqi .5cqi;border-bottom:max(1.2px,.28cqi) solid var(--green);font:italic 500 3.05cqi/1.1 "Playfair Display",serif;white-space:nowrap}
+.kod{display:flex;gap:.35cqi;align-items:center;margin-right:1.6cqi;font-style:normal}
+.kod i{font-style:normal;width:2.9cqi;height:3.7cqi;display:grid;place-items:center;border:max(1px,.2cqi) solid var(--rust);font:600 2.3cqi/1 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.back .turn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:1cqi;bottom:.5cqi;width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:var(--rust)}
+@media(max-width:640px){
+ .grid{grid-template-columns:minmax(0,420px);justify-content:center}
+ .back{left:0!important;width:100%}
+ .bk{grid-template-columns:51% 49%}.bk::after{left:51%;bottom:21%}
+ .bk::before{top:auto;height:56%}
+ .msg{padding:6cqi 3cqi 5cqi 5.5cqi}
+ .back .no{font-size:5cqi}.back .no small{font-size:3.4cqi;display:block;margin:.6cqi 0 0}
+ .back h4{font-size:6.6cqi;margin-top:2.6cqi}.back p{font-size:3.6cqi;margin-top:2.2cqi}
+ .back .more{position:absolute;left:auto;right:-44.5cqi;bottom:5cqi;font-size:3.7cqi;padding:0 4.4cqi;min-height:44px}
+ .znaczek{right:5cqi;top:5.5cqi;width:23cqi}.stempel{right:17cqi;top:8cqi;width:31cqi}
+ .do{left:3cqi;right:4.5cqi;bottom:25cqi}.do b{font-size:3.4cqi}.do li{height:9.4cqi;font-size:3.75cqi;padding:0 0 .8cqi}
+ .kod{margin-right:1.4cqi}.kod i{width:3.5cqi;height:4.6cqi;font-size:3cqi}
+ .back .turn{display:none}
+}
 .hov .back .turn{display:none}
 .hov .back{cursor:default}
 .pc{position:relative;container-type:inline-size;aspect-ratio:4/5;background:var(--paper);box-shadow:0 10px 24px #1b244733}
@@ -341,7 +366,11 @@ const L=()=>document.documentElement.dataset.lang||"pl";
 const pc=(p,lazy=true)=>`<img src="${p.src}" alt="${esc(p.pl)}" ${lazy?'loading="lazy"':''}><div class="cap" style="top:${p.bar}%"><strong><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></strong><em>No. ${p.n}</em></div>`;
 
 const order=[...P].reverse();
-document.getElementById("grid").innerHTML=order.map(p=>`<div class="card" data-n="${p.n}"><div class="flip"><button class="face front" type="button" aria-label="No. ${p.n} ${esc(p.pl)}: odwróć pocztówkę / flip the postcard"><div class="pc">${pc(p)}</div></button><div class="face back" inert><div class="bi"><div class="top"><div class="no">No. ${p.n}<small>${esc(p.d)}.2026</small></div><div class="stamp2"><img src="img/logo.png" alt="" loading="lazy"></div></div><h4><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h4><p><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><div class="acts"><button class="more" type="button" data-open="${p.n}"><span lang="pl">Historia i ciekawostka →</span><span lang="en">Story and fun fact →</span></button><button class="turn" type="button" aria-label="Odwróć z powrotem / flip back">↺</button></div></div></div></div><div class="meta"><span>No. ${p.n}</span><span>${esc(p.d)}</span></div></div>`).join("");
+const li2=(a,b)=>`<li><span lang="pl">${a}</span><span lang="en">${b}</span></li>`;
+const stempel=p=>`<svg class="stempel" viewBox="0 0 250 130" aria-hidden="true"><defs><path id="sa${p.n}" d="M14,65a48,48 0 0 1 96,0"/><path id="sb${p.n}" d="M8,65a54,54 0 0 0 108,0"/></defs><g fill="none" stroke="#1B2447" stroke-width="2.4"><circle cx="62" cy="65" r="60"/><circle cx="62" cy="65" r="38" stroke-width="1.6"/>${[34,50,66,82,98].map(y=>`<path d="M122,${y}q16,-9 32,0t32,0t32,0t32,0"/>`).join("")}</g><text font-size="12.5" letter-spacing="1.1" text-anchor="middle"><textPath href="#sa${p.n}" startOffset="50%">STACJA ALBATROS</textPath></text><text font-size="10" letter-spacing="1.6" text-anchor="middle"><textPath href="#sb${p.n}" startOffset="50%">★ No. ${p.n} ★</textPath></text><text x="62" y="64" font-size="16" text-anchor="middle">${esc(p.d)}</text><text x="62" y="81" font-size="13" text-anchor="middle">2026</text></svg>`;
+const kod=n=>{const k="00"+String(n).padStart(3,"0");return `<span class="kod">${[...k].map((c,i)=>(i===2?"–":"")+`<i>${c}</i>`).join("")}</span>`};
+const tyl=p=>`<div class="bk"><div class="msg"><div class="no">No. ${p.n}<small>${esc(p.d)}.2026</small></div><h4><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h4><p><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><button class="more" type="button" data-open="${p.n}"><span lang="pl">Historia i ciekawostka →</span><span lang="en">Story and fun fact →</span></button></div><div class="adr"><div class="znaczek"><img src="img/znaczek.webp" alt="" loading="lazy"></div>${stempel(p)}<div class="do"><b><span lang="pl">Adresat</span><span lang="en">Deliver to</span></b><ol>${li2("Niestrudzeni Odkrywcy","The Tireless Explorers")}${li2("miejsc, których nie ma","of places that don't exist")}${li2(`ul. Za Horyzontem ${p.n}`,`${p.n} Horizon Street`)}<li>${kod(p.n)}<span lang="pl">Nieodkryte</span><span lang="en">Uncharted</span></li></ol></div><button class="turn" type="button" aria-label="Odwróć z powrotem / flip back">↺</button></div></div>`;
+document.getElementById("grid").innerHTML=order.map(p=>`<div class="card" data-n="${p.n}"><div class="flip"><button class="face front" type="button" aria-label="No. ${p.n} ${esc(p.pl)}: odwróć pocztówkę / flip the postcard"><div class="pc">${pc(p)}</div></button><div class="face back" inert>${tyl(p)}</div></div><div class="meta"><span>No. ${p.n}</span><span>${esc(p.d)}</span></div></div>`).join("");
 document.getElementById("nCards").textContent=P.length;
 const last=P.length;
 document.getElementById("heroStack").innerHTML=[P[last-3],P[last-2],P[last-1]].map((p,i)=>`<div class="pc">${pc(p,false)}</div>`).join("")+`<div class="stamp"><span lang="pl">Najnowsza<br>No. ${last}</span><span lang="en">Latest<br>No. ${last}</span></div>`;
@@ -373,6 +402,12 @@ function flipCard(c,on,focus=true){
  if(focus)c.querySelector(on?(HOVER?".more":".turn"):".front").focus({preventScroll:true});
 }
 const grid=document.getElementById("grid");
+/* odwrót jest poziomy i szerszy od przodu: dosuwamy go tak, żeby nie wychodził poza siatkę */
+function placeBacks(){
+ const G=grid.clientWidth;
+ grid.querySelectorAll(".card").forEach(c=>{const w=c.offsetWidth,bw=w*1.875,x=c.offsetLeft-grid.offsetLeft,L=Math.max(0,Math.min(G-bw,x-(bw-w)/2));c.style.setProperty("--bl",(w-(L-x)-bw)+"px")});
+}
+new ResizeObserver(placeBacks).observe(grid);
 if(HOVER){
  document.documentElement.classList.add("hov");
  grid.querySelectorAll(".card").forEach(c=>{
@@ -404,21 +439,22 @@ chipsEl.innerHTML=P.map(p=>`<button type="button" data-n="${p.n}" aria-label="No
 const introHTML=`<h2><span lang="pl">Mapa krainy, której nie ma</span><span lang="en">Map of a land that doesn't exist</span></h2><p class="intro"><span lang="pl">Wszystkie pocztówki leżą na jednej wyspie. Przewijaj w dół, a mapa przeniesie Cię od nr 1 do nr ${N}, w kolejności publikacji. Pinezkę można też kliknąć.</span><span lang="en">All the postcards lie on one island. Scroll down and the map will take you from no. 1 to no. ${N}, in order of publication. You can also tap a pin.</span></p><p class="hint"><i>↓</i><span lang="pl">Przewijaj, żeby ruszyć w drogę</span><span lang="en">Scroll to start the journey</span></p><a class="skip" href="#pocztowki"><span lang="pl">Pomiń mapę, przejdź do pocztówek</span><span lang="en">Skip the map, go to the postcards</span></a>`;
 const cardHTML=p=>`<div class="cs"><div class="no it">No. ${p.n}<small>${esc(p.d)}.2026</small></div><button class="thumb" type="button" data-open="${p.n}" aria-label="No. ${p.n} ${esc(p.pl)}"><div class="pc">${pc(p,false)}</div></button><h3><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h3><p class="lead"><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><button class="btn fill" type="button" data-open="${p.n}"><span lang="pl">Czytaj historię miejsca</span><span lang="en">Read the story</span></button></div>`;
 let step=-1,geo={vw:0,vh:0,w:0,h:0};
+const Z=()=>geo.vw<600?2.7:2.3;
 function camera(i){
  const {vw,vh,w,h}=geo;if(!vw)return;let s=1,tx=(vw-w)/2,ty=(vh-h)/2;
  if(i>0){
-  const p=P[i-1];s=vw<600?2.7:2.3;const W=w*s,H=h*s;
+  const p=P[i-1];s=Z();const W=w*s,H=h*s;
   tx=vw/2-p.x/100*W;ty=vh/2-p.y/100*H;
   tx=W>vw?Math.min(0,Math.max(vw-W,tx)):(vw-W)/2;
   ty=H>vh?Math.min(0,Math.max(vh-H,ty)):(vh-H)/2;
  }
- atlas.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
- atlas.style.setProperty("--inv",1/s);
+ atlas.style.transform=`translate(${tx}px,${ty}px) scale(${s/Z()})`;
+ atlas.style.setProperty("--inv",Z()/s);
  vp.classList.toggle("zoomed",i>0);
 }
 function layout(){
  const vw=vp.clientWidth,vh=vp.clientHeight,w=Math.min(vw*.97,vh*.97/ASPECT);
- geo={vw,vh,w,h:w*ASPECT};atlas.style.width=geo.w+"px";atlas.style.height=geo.h+"px";
+ geo={vw,vh,w,h:w*ASPECT};atlas.style.width=geo.w*Z()+"px";atlas.style.height=geo.h*Z()+"px";
  const t=atlas.style.transition;atlas.style.transition="none";camera(Math.max(step,0));atlas.getBoundingClientRect();atlas.style.transition=t;
 }
 function setStep(i){
@@ -447,6 +483,8 @@ pbody.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)
 addEventListener("scroll",onScroll,{passive:true});
 addEventListener("resize",()=>{layout();onScroll()});
 layout();setStep(0);onScroll();
+/* duża mapa (3488x4672) dogrywa się, gdy mapa jest blisko ekranu */
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();const h=new Image();h.src="img/mapa-hr.webp";h.decode().then(()=>{document.getElementById("mapImg").src=h.src}).catch(()=>{})},{rootMargin:"600px"}).observe(tour);
 if("ResizeObserver" in window)new ResizeObserver(()=>{if(vp.clientWidth!==geo.vw||vp.clientHeight!==geo.vh)layout()}).observe(vp);
 
 const nl=document.getElementById("nl"),nlMsg=document.getElementById("nlMsg");
