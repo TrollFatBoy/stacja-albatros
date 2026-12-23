@@ -29,6 +29,8 @@ Plik `.nojekyll` jest w paczce na wszelki wypadek. Na Macu jest ukryty (pokażes
 3. Skopiuj ostatni wpis `{n:24, ...}`, wklej go przed końcowym `];`, dodaj przecinek po poprzednim wpisie i zmień numer, nazwy, datę, opisy oraz pozycję pinezki `x`, `y` (procenty mapy).
 4. **Commit changes**. Strona odświeży się sama po około minucie.
 
+**Premiera o godzinie:** wpis z polem `od:"2026-12-31T18:00:00+01:00"` można wrzucić wcześniej. Strona pokaże go dopiero o tej godzinie. Podgląd z przyszłości: dopisz do adresu `?dzien=2026-12-31T18:00`.
+
 ## Gdyby repozytorium miało inną nazwę
 
 Zamień adres `https://trollfatboy.github.io/stacja-albatros/` na nowy w trzech plikach: `index.html` (znaczniki podglądu linku na górze), `robots.txt` i `sitemap.xml`.
@@ -37,4 +39,4 @@ Zamień adres `https://trollfatboy.github.io/stacja-albatros/` na nowy w trzech 
 
 - `index.html` – cała strona (HTML, CSS, JS)
 - `pocztowki.js` – dane pocztówek (PL/EN, historia, ciekawostka, pinezka na mapie)
-- `img/` – pocztówki `p01–p24`, tapety `t01–t03`, mapa, logo, favicony, obraz podglądu linku `og.jpg`
+- `img/` – pocztówki `p01–p34`, tapety `t01–t04`, mapa, logo, favicony, obraz podglądu linku `og.jpg`

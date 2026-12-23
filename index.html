@@ -99,7 +99,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
 .facts b{font:30px/1 "Abril Fatface",serif;margin-right:8px}
 </style>
 <section class="facts"><div class="wrap">
- <div><b id="nCards">24</b><span lang="pl">pocztówek</span><span lang="en">postcards</span></div>
+ <div><b id="nCards">24</b><span lang="pl" id="nWord">pocztówek</span><span lang="en">postcards</span></div>
  <div><b>19:00</b><span lang="pl">nowa pocztówka codziennie</span><span lang="en">new postcard daily</span></div>
  <div><b>9:00</b><span lang="pl">tapeta w każdą sobotę</span><span lang="en">wallpaper every Saturday</span></div>
 </div></section>
@@ -243,6 +243,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
   <figure><div class="phone"><img src="img/t01.jpg" alt="Tapeta: Księżyc nad wzgórzami" loading="lazy"></div><figcaption>01 · <span lang="pl">Księżyc nad wzgórzami</span><span lang="en">Moon over the hills</span></figcaption></figure>
   <figure><div class="phone"><img src="img/t02.jpg" alt="Tapeta: Latarnia w śniegu" loading="lazy"></div><figcaption>02 · <span lang="pl">Latarnia w śniegu</span><span lang="en">Lamp in the snow</span></figcaption></figure>
   <figure><div class="phone"><img src="img/t03.jpg" alt="Tapeta: Okno na zimowy las" loading="lazy"></div><figcaption>03 · <span lang="pl">Okno na zimowy las</span><span lang="en">Window onto the winter forest</span></figcaption></figure>
+  <figure hidden data-od="2026-12-26T09:00:00+01:00"><div class="phone"><img src="img/t04.jpg" alt="Tapeta: Planeta nad pustynią" loading="lazy"></div><figcaption>04 · <span lang="pl">Planeta nad pustynią</span><span lang="en">Planet over the desert</span></figcaption></figure>
  </div>
 </div></section>
 
@@ -339,7 +340,11 @@ dialog::backdrop{background:#0d1230e6}
 <script src="pocztowki.js"></script>
 <script>
 {
-const P=(window.POCZTOWKI||[]).map(p=>({...p,src:`img/p${String(p.n).padStart(2,"0")}.jpg`}));
+/* premiery: wpis z polem "od" pojawia się dopiero o swojej godzinie; ?dzien=2026-12-31T18:00 w adresie = podgląd z przyszłości */
+const TERAZ=Date.parse(new URLSearchParams(location.search).get("dzien")||"")||Date.now();
+const juz=od=>!od||Date.parse(od)<=TERAZ;
+document.querySelectorAll(".phones [data-od]").forEach(f=>{if(juz(f.dataset.od)){f.hidden=false;f.parentNode.firstElementChild.remove()}else f.remove()});
+const P=(window.POCZTOWKI||[]).filter(p=>juz(p.od)).map(p=>({...p,src:`img/p${String(p.n).padStart(2,"0")}.jpg`}));
 const NEWSLETTER_USER=""; /* nazwa konta Buttondown, np. "stacjaalbatros" */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L=()=>document.documentElement.dataset.lang||"pl";
@@ -351,6 +356,7 @@ const stempel=p=>`<svg class="stempel" viewBox="0 0 250 130" aria-hidden="true">
 const tyl=p=>`<div class="bk"><div class="msg"><div class="no">No. ${p.n}<small>${esc(p.d)}.2026</small></div><h4><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h4></div><div class="znaczek"><img src="img/znaczek.webp" alt="" loading="lazy"></div>${stempel(p)}<p><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><div class="do"><ol>${li2("Niestrudzeni Odkrywcy","The Tireless Explorers")}${li2("miejsc, których nie ma","of places that don't exist")}${li2(`ul. Za Horyzontem ${p.n}`,`${p.n} Horizon Street`)}${li2(`00-${String(p.n).padStart(3,"0")} Nieodkryte`,`00-${String(p.n).padStart(3,"0")} Uncharted`)}</ol></div><button class="more" type="button" data-open="${p.n}"><span lang="pl">Historia i ciekawostka →</span><span lang="en">Story and fun fact →</span></button></div>`;
 document.getElementById("grid").innerHTML=order.map(p=>`<div class="card" data-n="${p.n}"><div class="flip"><button class="face front" type="button" aria-label="No. ${p.n} ${esc(p.pl)}: odwróć pocztówkę / flip the postcard"><div class="pc">${pc(p)}</div></button><div class="face back" inert>${tyl(p)}</div></div><div class="meta"><span>No. ${p.n}</span><span>${esc(p.d)}</span></div></div>`).join("");
 document.getElementById("nCards").textContent=P.length;
+document.getElementById("nWord").textContent=[2,3,4].includes(P.length%10)&&![12,13,14].includes(P.length%100)?"pocztówki":"pocztówek";
 const last=P.length;
 document.getElementById("heroStack").innerHTML=[P[last-3],P[last-2],P[last-1]].map((p,i)=>`<div class="pc">${pc(p,false)}</div>`).join("")+`<div class="stamp"><span lang="pl">Najnowsza<br>No. ${last}</span><span lang="en">Latest<br>No. ${last}</span></div>`;
 document.querySelector("#heroStack .pc:nth-child(3)").style.cursor="pointer";
