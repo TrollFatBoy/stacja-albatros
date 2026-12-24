@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stacja Albatros</title>
+<title>Kurier Stacji Albatros</title>
+<meta name="claude:search" content="Gazeta Stacji Albatros: pocztówki z miejsc, których nie ma. Arkusz rozkłada się przy przewijaniu, a niżej są mapa, pocztówki i tapety. Po polsku i angielsku.">
 <meta name="description" content="Retro pocztówki w stylu sitodruku z miejsc, których nie ma. Codziennie nowe miejsce, mapa wyspy i darmowe tapety na telefon. Postcards from places that don't exist.">
 <meta name="theme-color" content="#1B2447">
 <link rel="canonical" href="https://trollfatboy.github.io/stacja-albatros/">
@@ -31,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-a{color:inherit}img{display:block;max-width:100%}html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}img{display:block;max-width:100%}html{scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .it{font-family:"Playfair Display",Georgia,serif;font-style:italic}
 html[data-lang=pl] [lang=en]:not(html),html[data-lang=en] [lang=pl]:not(html){display:none}
@@ -45,69 +46,229 @@ html[data-lang=pl] [lang=en]:not(html),html[data-lang=en] [lang=pl]:not(html){di
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream);border-bottom:1px solid #ffffff14}
-nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px/1 "Abril Fatface",serif;margin-right:auto;white-space:nowrap}
-.brand img{width:40px;height:40px;border-radius:50%}
-nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--amber)}
-.lang{min-height:40px;padding:0 14px;font-size:14px}
-@media(max-width:760px){nav .links{display:none}.brand span{font-size:19px}}
-</style>
-<nav><div class="wrap">
- <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Stacja Albatros</span></a>
- <div class="links">
-  <a href="#mapa"><span lang="pl">Mapa</span><span lang="en">Map</span></a>
-  <a href="#pocztowki"><span lang="pl">Pocztówki</span><span lang="en">Postcards</span></a>
-  <a href="#tapety"><span lang="pl">Tapety</span><span lang="en">Wallpapers</span></a>
-  <a href="#o-stacji"><span lang="pl">O stacji</span><span lang="en">About</span></a>
- </div>
- <button class="btn lang" id="lang" type="button" aria-label="Zmień język / Change language">EN</button>
-</div></nav>
+/* Kurier: pierwsza strona to arkusz papieru, który rozkłada się na zgięciu */
+:root{--bar:52px;--h:calc(100vh - var(--bar));--head:"Abril Fatface",Georgia,serif;--serif:"Playfair Display",Georgia,serif;--sans:Poppins,system-ui,sans-serif}
+@supports(height:100svh){:root{--h:calc(100svh - var(--bar))}}
+.k-front{position:relative;height:calc(var(--h) * 2.8)}
+.k-stage{position:sticky;top:0;height:var(--h);overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#2c3866,#0b0f24 72%);perspective:2200px}
+.k-cam,.k-sheet{position:absolute;left:0;top:0;width:100%;transform-style:preserve-3d}
+.k-cam{height:100%}
+.k-sheet{height:calc(var(--h) * 2);transform-origin:50% 50%}
+.k-half{position:absolute;left:0;width:100%;height:var(--h);transform-style:preserve-3d}
+.k-top{top:0}.k-bot{top:var(--h);transform-origin:50% 0}
+.k-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cream) url(img/papier.jpg) center/cover;background-blend-mode:multiply;color:var(--navy)}
+.k-verso{pointer-events:none;transform:rotateX(180deg);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center}
+.k-verso img{width:min(34%,220px)}.k-verso span{font:italic 500 28px/1.3 var(--serif);color:var(--rust)}
+.k-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b0f24,#0b0f2466);opacity:0;z-index:5}
+.k-crease{position:absolute;left:0;right:0;height:26px;pointer-events:none;z-index:4}
+.k-top .k-crease{bottom:0;background:linear-gradient(transparent,#1b244724)}
+.k-bot .k-crease{top:0;background:linear-gradient(#1b244730,transparent)}
 
-<style>
-.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,#F2A33A33,transparent 45%),radial-gradient(#F3E9D214 1px,transparent 1.4px) 0 0/7px 7px;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:72px}
-.hero h1{font-size:clamp(42px,6.4vw,80px);color:var(--cream)}
-.hero .sub{font-size:clamp(20px,2.2vw,26px);color:var(--amber);margin:18px 0 0}
-.hero p.lead{max-width:34em;margin:22px 0 30px;opacity:.9}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.stack{position:relative;aspect-ratio:4/5;width:min(100%,430px);justify-self:center}
-.stack .pc{position:absolute;inset:0;box-shadow:0 30px 60px #0007}
-.stack .pc:nth-child(1){transform:rotate(-9deg) translate(-12%,4%) scale(.9);filter:brightness(.7)}
-.stack .pc:nth-child(2){transform:rotate(7deg) translate(12%,2%) scale(.92);filter:brightness(.8)}
-.stack .pc:nth-child(3){transform:rotate(-1.5deg)}
-.stamp{position:absolute;right:-6px;top:-18px;z-index:3;background:var(--rust);color:var(--cream);font:15px/1.2 "Playfair Display",serif;font-style:italic;padding:12px 16px;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;transform:rotate(10deg);box-shadow:0 8px 20px #0006}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px}.stack{width:min(80%,380px);margin-top:10px}}
+.k-page{height:100%;max-width:1240px;margin:0 auto;padding:12px 24px 14px;display:flex;flex-direction:column;gap:10px}
+.k-squares{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.k-squares a{text-decoration:none;font:600 10px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.k-squares i{display:block;height:14px;margin-bottom:3px;background:var(--c);transition:height .2s}
+.k-squares a:hover i{height:20px}
+.k-squares span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-flag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:18px;position:relative}
+.k-title{margin:0;font:400 clamp(30px,min(5.6vw,8.6vh),72px)/1 var(--head);text-align:center;white-space:nowrap}
+.k-corner{font:12px/1.35 var(--sans);display:grid;gap:2px}
+.k-corner b{font:400 26px/1.1 var(--head);color:var(--rust)}
+.k-corner small{font:600 10px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.k-corner.r{text-align:right}
+.k-date{display:flex;justify-content:space-between;gap:12px;border-top:3px double currentColor;border-bottom:1px solid currentColor;padding:4px 0;font:12px/1.5 var(--sans)}
+.k-date strong{font:italic 600 14px/1.35 var(--serif)}
+.k-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:28px}
+.k-lead{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;min-height:0}
+.k-headline{margin:0;width:100%;font-family:var(--head);line-height:.98;letter-spacing:-.01em}
+.k-headline span.l{display:block;white-space:nowrap;width:max-content}
+.k-headline span.band{background:var(--navy);color:var(--cream);padding:0 .12em .08em;margin-top:.06em}
+.k-standfirst{font:italic 500 clamp(17px,2.4vh,24px)/1.4 var(--serif);margin:14px 0 18px;max-width:30em;text-wrap:balance}
+.k-actions{display:flex;flex-wrap:wrap;gap:10px}
+.k-actions .btn{min-height:44px;font-size:14px;padding:0 18px}
+.k-figure{margin:0;display:flex;flex-direction:column;min-height:0;min-width:0}
+.k-pic{position:relative;flex:1;min-height:0;border:2px solid var(--navy);cursor:pointer;overflow:hidden;padding:0;background:var(--paper);touch-action:pan-y}
+.k-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.k-figure figcaption{font:12px/1.4 var(--sans);padding-top:5px}
+
+.k-folded .k-bot{pointer-events:none}
+.k-bot .k-page{padding-top:22px}
+.k-kicker{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--navy);font:600 11px/2 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+.k-under{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px}
+.k-story{display:flex;flex-direction:column;min-height:0}
+.k-story h2{font-size:clamp(26px,min(4vw,6vh),50px);margin:4px 0 10px}
+.k-cols{columns:2;column-gap:26px;column-rule:1px solid #1b244733;font:400 clamp(15px,2.3vh,20px)/1.6 var(--serif);min-height:0}
+.k-cols p{margin:0}
+.k-cols p::first-letter{float:left;font:400 3.1em/.86 var(--head);padding:.04em .08em 0 0;color:var(--rust)}
+.k-story .btn{align-self:flex-start;margin-top:12px;min-height:44px;font-size:14px}
+.k-prev{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:22px}
+.k-prev small{display:block;font:600 10px/2 var(--sans);text-transform:uppercase;letter-spacing:.1em;border-top:1px solid currentColor}
+.k-thumbs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:18px;margin-top:6px;max-height:300px}
+.k-thumbs button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;font:italic 500 14px/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-thumbs img{flex:0 1 auto;min-height:0;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;box-shadow:0 6px 14px #1b244740}
+.k-thumbs button span{overflow:hidden;text-overflow:ellipsis;flex:none}
+.k-thumbs button:focus-visible{outline:3px solid var(--rust)}
+.k-side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.k-fact{background:var(--navy);color:var(--cream);padding:16px 18px}
+.k-fact h3{font-size:clamp(18px,3vh,26px);color:var(--amber)}
+.k-fact p{margin:8px 0 0;font-size:clamp(13px,1.9vh,15px);line-height:1.55}
+.k-index{border:2px solid var(--navy);padding:8px 16px}
+.k-index a{display:flex;align-items:baseline;gap:8px;text-decoration:none;font:14px/clamp(22px,3.8vh,30px) var(--sans)}
+.k-index a::after{content:"";order:1;flex:1;border-bottom:2px dotted #1b244755}
+.k-index a b{order:2;font:400 16px var(--head)}
+.k-index a:hover{color:var(--rust)}
+
+.k-press .k-page{animation:k-press 1.35s cubic-bezier(.12,.75,.2,1) both}
+@keyframes k-press{0%{transform:translateY(70%) scaleY(1.7);filter:blur(10px)}60%{filter:blur(3px)}100%{transform:none;filter:none}}
+.k-headline,.sec h2,.panel h2,.k-story h2,.k-title{text-shadow:var(--mis,0px) 0 #b5482a66,calc(var(--mis,0px) * -1) 0 #2f6b6666}
+.ink{position:relative;display:inline-block}
+.ink::after{content:"";position:absolute;inset:8% 0;pointer-events:none;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,#1B2447 0 22%,#B5482A 22% 41%,#F2A33A 41% 68%,#2f6b62 68% 100%)}
+.ink.go::after{animation:k-ink .9s steps(9,end) both}
+@keyframes k-ink{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+
+.k-stats{background:var(--navy);color:var(--cream)}
+.k-stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.k-stats div{padding:22px 18px;border-left:1px solid #f3e9d244;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.k-stats div:first-child{border-left:0}
+.k-stats b{display:block;font:400 clamp(38px,6vw,72px)/1.05 var(--head);letter-spacing:0;color:var(--amber);text-transform:none}
+.folio{display:flex;align-items:center;gap:14px;padding:14px 20px 10px;background:var(--cream);color:var(--navy);font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.folio::before,.folio::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.45}
+
+.k-bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:30;display:flex;align-items:stretch;background:var(--navy);color:var(--cream);border-top:2px solid var(--amber);font:12px/1.2 var(--sans)}
+.k-bar>*{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-right:1px solid #f3e9d233;background:none;color:inherit;font:inherit;white-space:nowrap;text-decoration:none}
+.k-bar button{cursor:pointer}.k-bar button:hover{color:var(--amber)}
+.k-bar .k-brand{font:18px var(--head)}
+.k-bar .k-brand img{width:30px;height:30px;border-radius:50%}
+.k-bar .k-where{flex:1;border-right:1px solid #f3e9d233;min-width:0;overflow:hidden}
+.k-ticks{width:90px;height:6px;background:repeating-linear-gradient(90deg,#f3e9d244 0 2px,transparent 2px 9px);position:relative;display:block}
+.k-ticks i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber)}
+.k-bar #lang{font-weight:600;min-width:52px;justify-content:center;border-right:0}
+.k-toc{position:fixed;left:8px;bottom:calc(var(--bar) + 8px);z-index:31;background:var(--cream);color:var(--navy);border:2px solid var(--navy);box-shadow:0 18px 40px #0007;padding:10px 18px;width:min(320px,calc(100vw - 16px))}
+.k-toc[hidden]{display:none}
+.k-toc a{display:flex;justify-content:space-between;text-decoration:none;font:15px/42px var(--sans);border-bottom:1px solid #1b244726}
+.k-toc a:last-child{border:0}.k-toc b{font:400 18px var(--head);color:var(--rust)}
+footer{padding-bottom:calc(40px + var(--bar))!important}
+
+/* bez ruchu: arkusz leży płasko, jedna połowa pod drugą */
+.k-flat .k-front{height:auto}
+.k-flat .k-stage{position:static;height:auto;overflow:visible}
+.k-flat .k-cam,.k-flat .k-sheet,.k-flat .k-half{position:static;height:auto;transform:none!important}
+.k-flat .k-face{position:relative}
+.k-flat .k-verso,.k-flat .k-shade{display:none}
+.k-flat .k-top .k-page{min-height:max(var(--h),620px);height:max(var(--h),620px)}
+.k-flat .k-bot .k-page{height:auto;padding-bottom:30px}
+
+@media(max-width:860px){
+ .k-page{padding:8px 14px 10px;gap:8px}
+ .k-squares span{display:none}.k-squares i{height:12px;margin:0}
+ .k-flag{grid-template-columns:1fr 1fr;gap:2px 10px}
+ .k-title{grid-column:1/-1;grid-row:1;font-size:clamp(24px,8.4vw,54px)}
+ .k-corner{display:flex;align-items:baseline;gap:6px;font-size:11px}
+ .k-corner b{font-size:18px}.k-corner.r{justify-content:flex-end}.k-corner span{display:none}.k-corner img{display:none}
+ .k-date{font-size:11px;justify-content:center}.k-date strong{display:none}
+ .k-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px}
+ .k-standfirst{font-size:15px;margin:8px 0 10px}
+ .k-actions .btn{min-height:40px;font-size:13px;padding:0 14px}
+ .k-figure figcaption{font-size:11px}
+ .k-bot .k-page{padding-top:12px}
+ .k-under{display:flex;flex-direction:column;gap:10px}
+ .k-story{min-height:0;flex:0 1 auto}
+ .k-story h2{font-size:25px;margin:2px 0 6px}
+ .k-cols{columns:1;font-size:14px;line-height:1.5}
+ .k-cols p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+ .k-story .btn{margin-top:8px;min-height:40px}
+ .k-prev,.k-index{display:none}
+ .k-side{gap:8px}.k-fact{padding:12px 14px}.k-fact p{font-size:13px;line-height:1.45}
+ .k-stats .wrap{grid-template-columns:1fr 1fr}
+ .k-stats div:nth-child(3){border-left:0}
+ .k-stats div:nth-child(n+3){border-top:1px solid #f3e9d244}
+ .k-bar>*{padding:0 8px}.k-bar .k-brand span,.k-ticks,.k-bar .k-pos{display:none}.k-bar .k-where>*{overflow:hidden;text-overflow:ellipsis;min-width:0}.k-bar .k-brand{display:none}
+}
+@media(max-width:860px) and (max-height:700px){.k-cols p{-webkit-line-clamp:3}.k-standfirst{display:none}}
 </style>
-<header class="hero" id="top"><div class="wrap">
- <div>
-  <h1><span lang="pl">Pocztówki z miejsc, których nie ma</span><span lang="en">Postcards from places that don't exist</span></h1>
-  <p class="sub it"><span lang="pl">Postcards from places that don't exist</span><span lang="en">Pocztówki z miejsc, których nie ma</span></p>
-  <p class="lead"><span lang="pl">Codziennie o 19:00 nowe miejsce, którego nie znajdziesz na żadnej mapie. W każdą sobotę rano darmowa tapeta na telefon. Na każdej pocztówce ukrywa się mały albatros.</span><span lang="en">A new place every day at 7 pm that you won't find on any map. A free phone wallpaper every Saturday morning. A small albatross hides on every postcard.</span></p>
-  <div class="cta">
-   <a class="btn fill" href="#mapa"><span lang="pl">Zobacz mapę</span><span lang="en">See the map</span></a>
-   <a class="btn" href="https://www.instagram.com/stacja.albatros/">Instagram</a>
+
+<header class="k-front" id="top">
+ <div class="k-stage" id="kStage"><div class="k-cam" id="kCam"><div class="k-sheet" id="kSheet">
+  <div class="k-half k-top" id="kTop">
+   <div class="k-face"><div class="k-page">
+    <nav class="k-squares" aria-label="Działy">
+     <a href="#top" style="--c:#1B2447"><i></i><span><span lang="pl">Pierwsza strona</span><span lang="en">Front page</span></span></a>
+     <a href="#mapa" style="--c:#B5482A"><i></i><span><span lang="pl">Mapa</span><span lang="en">Map</span></span></a>
+     <a href="#pocztowki" style="--c:#F2A33A"><i></i><span><span lang="pl">Pocztówki</span><span lang="en">Postcards</span></span></a>
+     <a href="#tapety" style="--c:#2f6b62"><i></i><span><span lang="pl">Tapety</span><span lang="en">Wallpapers</span></span></a>
+     <a href="#newsletter" style="--c:#7d86a8"><i></i><span><span lang="pl">Prenumerata</span><span lang="en">Subscribe</span></span></a>
+     <a href="#o-stacji" style="--c:#d9b47c"><i></i><span><span lang="pl">O stacji</span><span lang="en">About</span></span></a>
+    </nav>
+    <div class="k-flag">
+     <div class="k-corner"><small><span lang="pl">Następne wydanie</span><span lang="en">Next edition</span></small><b id="kNext">19:00</b><span lang="pl">darmowe, jak zawsze</span><span lang="en">free, as always</span></div>
+     <p class="k-title"><span lang="pl">Kurier Stacji Albatros</span><span lang="en">The Albatros Courier</span></p>
+     <div class="k-corner r"><small><span lang="pl">Wydanie</span><span lang="en">Edition</span></small><b id="kNo">No. 1</b><span lang="pl">Rozłóż, żeby czytać</span><span lang="en">Unfold to read</span></div>
+    </div>
+    <div class="k-date"><span id="kDate"></span><strong><span lang="pl">Pocztówki z miejsc, których nie ma</span><span lang="en">Postcards from places that don't exist</span></strong><span><span lang="pl">Codziennie nowe miejsce</span><span lang="en">A new place every day</span></span></div>
+    <div class="k-main">
+     <div class="k-lead" id="kLead">
+      <h1 class="k-headline" id="kHead"></h1>
+      <p class="k-standfirst" id="kSub"></p>
+      <div class="k-actions">
+       <button class="btn fill" type="button" id="kUnfold"><span lang="pl">Rozłóż gazetę ↓</span><span lang="en">Unfold the paper ↓</span></button>
+       <a class="btn" href="https://www.instagram.com/stacja.albatros/">Instagram</a>
+      </div>
+     </div>
+     <figure class="k-figure">
+      <button class="k-pic" id="kPic" type="button"><canvas id="kCanvas"></canvas></button>
+      <figcaption><span lang="pl">Druk rastrowy. Lupka pokazuje kolory, kliknięcie otwiera historię.</span><span lang="en">Halftone print. The loupe shows the colours, a click opens the story.</span></figcaption>
+     </figure>
+    </div>
+   </div></div>
+   <div class="k-crease"></div><div class="k-shade" id="kShadeTop"></div>
   </div>
- </div>
- <div class="stack" id="heroStack"></div>
-</div></header>
+  <div class="k-half k-bot" id="kBot">
+   <div class="k-face"><div class="k-page">
+    <div class="k-kicker"><span><span lang="pl">Pod zgięciem</span><span lang="en">Below the fold</span></span><span id="kKick"></span></div>
+    <div class="k-under">
+     <div class="k-story">
+      <h2 class="ink"><span lang="pl">Historia miejsca</span><span lang="en">The story</span></h2>
+      <div class="k-cols"><p id="kHist"></p></div>
+      <button class="btn" type="button" id="kRead"><span lang="pl">Czytaj całość →</span><span lang="en">Read it all →</span></button>
+      <div class="k-prev"><small><span lang="pl">Z poprzednich wydań</span><span lang="en">Earlier editions</span></small><div class="k-thumbs" id="kThumbs"></div></div>
+     </div>
+     <div class="k-side">
+      <div class="k-fact"><h3><span lang="pl">Prawdziwa ciekawostka</span><span lang="en">A true story from our world</span></h3><p id="kFact"></p></div>
+      <div class="k-index">
+       <a href="#mapa"><span lang="pl">Mapa</span><span lang="en">Map</span><b>2</b></a>
+       <a href="#pocztowki"><span lang="pl">Pocztówki</span><span lang="en">Postcards</span><b>3</b></a>
+       <a href="#tapety"><span lang="pl">Tapety</span><span lang="en">Wallpapers</span><b>4</b></a>
+       <a href="#newsletter"><span lang="pl">Prenumerata</span><span lang="en">Subscribe</span><b>5</b></a>
+       <a href="#o-stacji"><span lang="pl">O stacji</span><span lang="en">About</span><b>6</b></a>
+      </div>
+     </div>
+    </div>
+   </div></div>
+   <div class="k-face k-verso"><img src="img/znaczek.webp" alt=""><span>Kurier Stacji Albatros</span></div>
+   <div class="k-crease"></div><div class="k-shade" id="kShadeBot"></div>
+  </div>
+ </div></div></div>
+</header>
 
-<style>
-.facts{background:var(--rust);color:var(--cream)}
-.facts .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;padding-top:18px;padding-bottom:18px}
-.facts b{font:30px/1 "Abril Fatface",serif;margin-right:8px}
-</style>
-<section class="facts"><div class="wrap">
- <div><b id="nCards">24</b><span lang="pl" id="nWord">pocztówek</span><span lang="en">postcards</span></div>
- <div><b>19:00</b><span lang="pl">nowa pocztówka codziennie</span><span lang="en">new postcard daily</span></div>
- <div><b>9:00</b><span lang="pl">tapeta w każdą sobotę</span><span lang="en">wallpaper every Saturday</span></div>
+<section class="k-stats"><div class="wrap">
+ <div><b id="nCards">27</b><span lang="pl" id="nWord">pocztówek</span><span lang="en">postcards</span></div>
+ <div><b>19:00</b><span lang="pl">nowa pocztówka codziennie</span><span lang="en">a new postcard daily</span></div>
+ <div><b>9:00</b><span lang="pl">tapeta w każdą sobotę</span><span lang="en">a wallpaper every Saturday</span></div>
+ <div><b>1</b><span lang="pl">albatros ukryty na każdej kartce</span><span lang="en">albatross hidden on every card</span></div>
 </div></section>
+
+<div class="folio"><span><span lang="pl">strona 2 · mapa</span><span lang="en">page 2 · map</span></span></div>
 
 <style>
 .map{background:var(--navy2);color:var(--cream)}
-.tour{position:relative;height:calc(var(--steps,24)*40vh + 100vh - 64px)}
-.stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.tour{position:relative;height:calc(var(--steps,24)*40vh + 100vh - var(--bar))}
+.stage{position:sticky;top:0;height:var(--h);overflow:hidden}
+#folds{position:absolute;z-index:2;perspective:1600px;transform-style:preserve-3d;transform-origin:50% 100%}
+#folds[hidden]{display:none}
+#folds .s{position:absolute;left:0;top:100%;width:100%;transform-origin:50% 0;transform-style:preserve-3d;background-image:url(img/mapa.jpg);background-repeat:no-repeat}
+#folds>.s{top:0}
+.k-still .snow::after,.k-still .pin.on::before,.k-still .hint i{animation:none}
+.k-still .atlas,.k-still .flip{transition:none}
 .stage-in{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding-top:18px;padding-bottom:18px}
 .viewport{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#1B2447;box-shadow:0 30px 70px #000a;isolation:isolate}
 .atlas{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.25,1);background:#1B2447}
@@ -168,6 +329,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
  <div class="panel" id="panel"><div class="pbody" id="pbody"></div><div class="chips" id="chips" role="group" aria-label="Pocztówki"></div><div class="count" id="count"></div></div>
 </div></div></div></section>
 
+<div class="folio"><span><span lang="pl">strona 3 · pocztówki</span><span lang="en">page 3 · postcards</span></span></div>
 <style>
 .sec{padding:72px 0}
 .sec h2{font-size:clamp(34px,4.6vw,52px)}
@@ -216,6 +378,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
  <div class="grid" id="grid"></div>
 </div></section>
 
+<div class="folio"><span><span lang="pl">strona 4 · tapety</span><span lang="en">page 4 · wallpapers</span></span></div>
 <style>
 .walls{background:var(--paper);color:var(--ink)}
 .walls .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
@@ -247,6 +410,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
  </div>
 </div></section>
 
+<div class="folio"><span><span lang="pl">strona 5 · prenumerata</span><span lang="en">page 5 · subscribe</span></span></div>
 <style>
 .nl{background:var(--green);color:var(--cream)}
 .nl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -268,6 +432,7 @@ nav .links{display:flex;gap:20px}nav .links a{text-decoration:none;opacity:.85}n
  </form>
 </div></section>
 
+<div class="folio"><span><span lang="pl">strona 6 · o stacji</span><span lang="en">page 6 · about</span></span></div>
 <style>
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .about .logo{width:min(100%,360px);justify-self:center;border-radius:50%;box-shadow:0 20px 40px #1b244744}
@@ -300,6 +465,16 @@ footer small{opacity:.65}
  <a class="btn" href="https://www.instagram.com/stacja.albatros/">@stacja.albatros</a>
  <small>© 2026 Stacja Albatros</small>
 </div></footer>
+
+<div class="k-bar">
+ <a class="k-brand" href="#top"><img src="img/logo.png" alt=""><span>Kurier</span></a>
+ <button type="button" id="kToc" aria-expanded="false" aria-controls="kTocBox">☰ <span lang="pl">Spis</span><span lang="en">Contents</span></button>
+ <span class="k-where"><span id="kWhere"></span></span>
+ <span class="k-pos"><span class="k-ticks"><i id="kTick"></i></span><span id="kPos"></span></span>
+ <button type="button" id="kMotion"></button>
+ <button type="button" id="lang" aria-label="Zmień język / Change language">EN</button>
+</div>
+<div class="k-toc" id="kTocBox" hidden></div>
 
 <style>
 dialog{border:0;padding:0;background:var(--cream);color:var(--ink);width:min(980px,96vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px #000a}
@@ -338,6 +513,8 @@ dialog::backdrop{background:#0d1230e6}
 </dialog>
 
 <script src="pocztowki.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
 /* premiery: wpis z polem "od" pojawia się dopiero o swojej godzinie; ?dzien=2026-12-31T18:00 w adresie = podgląd z przyszłości */
@@ -355,13 +532,7 @@ const li2=(a,b)=>`<li><span lang="pl">${a}</span><span lang="en">${b}</span></li
 const stempel=p=>`<svg class="stempel" viewBox="0 0 250 130" aria-hidden="true"><defs><path id="sa${p.n}" d="M14,65a48,48 0 0 1 96,0"/><path id="sb${p.n}" d="M8,65a54,54 0 0 0 108,0"/></defs><g fill="none" stroke="#1B2447" stroke-width="2.4"><circle cx="62" cy="65" r="60"/><circle cx="62" cy="65" r="38" stroke-width="1.6"/>${[34,50,66,82,98].map(y=>`<path d="M122,${y}q16,-9 32,0t32,0t32,0t32,0"/>`).join("")}</g><text font-size="12.5" letter-spacing="1.1" text-anchor="middle"><textPath href="#sa${p.n}" startOffset="50%">STACJA ALBATROS</textPath></text><text font-size="10" letter-spacing="1.6" text-anchor="middle"><textPath href="#sb${p.n}" startOffset="50%">★ No. ${p.n} ★</textPath></text><text x="62" y="64" font-size="16" text-anchor="middle">${esc(p.d)}</text><text x="62" y="81" font-size="13" text-anchor="middle">2026</text></svg>`;
 const tyl=p=>`<div class="bk"><div class="msg"><div class="no">No. ${p.n}<small>${esc(p.d)}.2026</small></div><h4><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></h4></div><div class="znaczek"><img src="img/znaczek.webp" alt="" loading="lazy"></div>${stempel(p)}<p><span lang="pl">${esc(p.opis_pl)}</span><span lang="en">${esc(p.opis_en)}</span></p><div class="do"><ol>${li2("Niestrudzeni Odkrywcy","The Tireless Explorers")}${li2("miejsc, których nie ma","of places that don't exist")}${li2(`ul. Za Horyzontem ${p.n}`,`${p.n} Horizon Street`)}${li2(`00-${String(p.n).padStart(3,"0")} Nieodkryte`,`00-${String(p.n).padStart(3,"0")} Uncharted`)}</ol></div><button class="more" type="button" data-open="${p.n}"><span lang="pl">Historia i ciekawostka →</span><span lang="en">Story and fun fact →</span></button></div>`;
 document.getElementById("grid").innerHTML=order.map(p=>`<div class="card" data-n="${p.n}"><div class="flip"><button class="face front" type="button" aria-label="No. ${p.n} ${esc(p.pl)}: odwróć pocztówkę / flip the postcard"><div class="pc">${pc(p)}</div></button><div class="face back" inert>${tyl(p)}</div></div><div class="meta"><span>No. ${p.n}</span><span>${esc(p.d)}</span></div></div>`).join("");
-document.getElementById("nCards").textContent=P.length;
-document.getElementById("nWord").textContent=[2,3,4].includes(P.length%10)&&![12,13,14].includes(P.length%100)?"pocztówki":"pocztówek";
 const last=P.length;
-document.getElementById("heroStack").innerHTML=[P[last-3],P[last-2],P[last-1]].map((p,i)=>`<div class="pc">${pc(p,false)}</div>`).join("")+`<div class="stamp"><span lang="pl">Najnowsza<br>No. ${last}</span><span lang="en">Latest<br>No. ${last}</span></div>`;
-document.querySelector("#heroStack .pc:nth-child(3)").style.cursor="pointer";
-document.querySelector("#heroStack .pc:nth-child(3)").addEventListener("click",()=>open(last));
-
 const dlg=document.getElementById("dlg");let cur=0;
 function fill(n){
  const p=P.find(x=>x.n===n);if(!p)return;cur=n;
@@ -411,7 +582,7 @@ const route=()=>{const m=location.hash.match(/^#no-(\d+)$/);if(m)open(+m[1])};
 window.addEventListener("hashchange",route);route();
 
 const atlas=document.getElementById("atlas"),tour=document.getElementById("tour"),stage=document.getElementById("stage"),vp=document.getElementById("vp"),pbody=document.getElementById("pbody"),chipsEl=document.getElementById("chips"),countEl=document.getElementById("count");
-const N=P.length,NAV=64,ASPECT=2336/1744;
+const N=P.length,NAV=0,ASPECT=2336/1744;
 tour.style.setProperty("--steps",N+1);
 atlas.insertAdjacentHTML("beforeend",P.map(p=>`<button class="pin" type="button" data-n="${p.n}" style="left:${p.x}%;top:${p.y}%" aria-label="No. ${p.n} ${esc(p.pl)}">${p.n}<span><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></span></button>`).join(""));
 chipsEl.innerHTML=P.map(p=>`<button type="button" data-n="${p.n}" aria-label="No. ${p.n} ${esc(p.pl)}">${p.n}</button>`).join("");
@@ -474,10 +645,223 @@ nl.addEventListener("submit",e=>{
 });
 
 const lb=document.getElementById("lang");
-const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;lb.textContent=l==="pl"?"EN":"PL";if(dlg.open)fill(cur);try{localStorage.setItem("sa-lang",l)}catch(e){}};
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;lb.textContent=l==="pl"?"EN":"PL";if(dlg.open)fill(cur);try{localStorage.setItem("sa-lang",l)}catch(e){}dispatchEvent(new Event("sa:lang"))};
 let saved="pl";try{saved=localStorage.getItem("sa-lang")||(navigator.language.startsWith("pl")?"pl":"en")}catch(e){}
 setLang(saved);
 lb.addEventListener("click",()=>setLang(document.documentElement.dataset.lang==="pl"?"en":"pl"));
+
+/* ===== Kurier: pierwsza strona, zgięcie, raster, pasek na dole ===== */
+const $=id=>document.getElementById(id),root=document.documentElement;
+const front=$("top"),kStage=$("kStage"),kCam=$("kCam"),kSheet=$("kSheet"),kTop=$("kTop"),kBot=$("kBot");
+const now=P[P.length-1];
+const hasGsap=!!(window.gsap&&window.ScrollTrigger);
+if(hasGsap)gsap.registerPlugin(ScrollTrigger);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let wanted=!reduce;try{const m=localStorage.getItem("sa-motion");if(m)wanted=m==="on"}catch(e){}
+
+/* treść pierwszej strony */
+function headline(){
+ const words=now[L()].split(" "),last=words.pop(),lines=[];
+ const rest=words.join(" ");
+ if(rest.length>13&&words.length>1){const h=Math.ceil(words.length/2);lines.push(words.slice(0,h).join(" "),words.slice(h).join(" "))}else if(rest)lines.push(rest);
+ $("kHead").innerHTML=lines.map(t=>`<span class="l">${esc(t)}</span>`).join("")+`<span class="l band">${esc(last)}</span>`;
+ fit();
+}
+function fit(){
+ const h=$("kHead"),lead=$("kLead"),spans=[...h.children];if(!spans.length)return;
+ h.style.fontSize="100px";
+ const widest=Math.max(...spans.map(s=>s.offsetWidth));
+ const phone=innerWidth<=860;
+ const maxH=phone?innerHeight*.2:lead.clientHeight*.62;
+ h.style.fontSize=Math.max(30,Math.min(100*(lead.clientWidth-4)/widest,maxH/spans.length/1.04,190))+"px";
+}
+function fill1(){
+ const l=L();
+ $("kNo").textContent="No. "+now.n;
+ $("kSub").textContent=now["opis_"+l];
+ $("kHist").textContent=now["hist_"+l];
+ $("kFact").textContent=now["fakt_"+l];
+ $("kKick").textContent=`No. ${now.n} · ${now[l]}`;
+ $("kPic").setAttribute("aria-label",(l==="pl"?"Otwórz historię: ":"Open the story: ")+now[l]);
+ const d=new Intl.DateTimeFormat(l==="pl"?"pl-PL":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Warsaw"}).format(TERAZ);
+ $("kDate").textContent=d.charAt(0).toUpperCase()+d.slice(1);
+ const next=(window.POCZTOWKI||[]).find(p=>p.od&&!juz(p.od));
+ $("kNext").textContent=next?`${next.d} · ${next.od.slice(11,16)}`:"19:00";
+ $("kThumbs").innerHTML=P.slice(-4,-1).reverse().map(p=>`<button type="button" data-open="${p.n}"><img src="${p.src}" alt="" loading="lazy"><span>No. ${p.n} · ${esc(p[l])}</span></button>`).join("");
+ headline();
+}
+$("kThumbs").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)open(+b.dataset.open)});
+$("kRead").addEventListener("click",()=>open(now.n));
+$("kPic").addEventListener("click",()=>open(now.n));
+$("nCards").textContent=P.length;
+$("nWord").textContent=[2,3,4].includes(P.length%10)&&![12,13,14].includes(P.length%100)?"pocztówki":"pocztówek";
+
+/* raster z lupką */
+const cv=$("kCanvas"),cx=cv.getContext("2d"),pic=$("kPic"),img=new Image();
+let dots=null,color=null,lens={x:.72,y:.3},hand=false,seen=true,flatPrint=false;
+function cover(ctx,w,h){
+ const sw=img.naturalWidth,sh=img.naturalHeight*Math.min(now.bar,100)/100;
+ const s=Math.max(w/sw,h/sh),cw=w/s,ch=h/s;
+ ctx.drawImage(img,(sw-cw)/2,(sh-ch)*.35,cw,ch,0,0,w,h);
+}
+function print(){
+ if(!img.complete||!img.naturalWidth)return;
+ const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(pic.clientWidth*dpr),h=Math.round(pic.clientHeight*dpr);
+ if(!w||!h)return;
+ cv.width=w;cv.height=h;
+ color=document.createElement("canvas");color.width=w;color.height=h;cover(color.getContext("2d"),w,h);
+ dots=document.createElement("canvas");dots.width=w;dots.height=h;
+ const d=dots.getContext("2d"),cell=Math.max(4,Math.round(5.5*dpr)),cols=Math.ceil(w/cell),rows=Math.ceil(h/cell);
+ const small=document.createElement("canvas");small.width=cols;small.height=rows;
+ const s=small.getContext("2d");s.drawImage(color,0,0,cols,rows);
+ let px;try{px=s.getImageData(0,0,cols,rows).data}catch(e){flatPrint=true}
+ d.fillStyle="#f6eeda";d.fillRect(0,0,w,h);
+ if(px){
+  const dot=(x,y,r,c)=>{if(r<.4)return;d.fillStyle=c;d.beginPath();d.arc(x,y,r,0,7);d.fill()};
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   const i=(y*cols+x)*4,r=px[i],g=px[i+1],b=px[i+2],lum=(.3*r+.59*g+.11*b)/255,warm=Math.max(0,(r-b)/255);
+   dot((x+.75)*cell,(y+.75)*cell,cell*.62*Math.sqrt(warm),"#f2a33a");
+   dot((x+.5)*cell,(y+.5)*cell,cell*.66*Math.pow(1-lum,.85),"#1b2447");
+  }
+ }else{d.filter="grayscale(1) contrast(1.15)";d.drawImage(color,0,0);d.filter="none";d.globalCompositeOperation="multiply";d.fillStyle="#f3e2bd";d.fillRect(0,0,w,h);d.globalCompositeOperation="source-over"}
+ loupe();
+}
+function loupe(){
+ if(!dots)return;
+ const w=cv.width,h=cv.height,r=Math.min(w,h)*.24,x=lens.x*w,y=lens.y*h;
+ cx.drawImage(dots,0,0);
+ cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();cx.drawImage(color,0,0);cx.restore();
+ cx.lineWidth=Math.max(3,r*.045);cx.strokeStyle="#1b2447";cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();
+}
+const aim=e=>{const b=cv.getBoundingClientRect();hand=true;lens={x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height};loupe()};
+pic.addEventListener("pointermove",aim);pic.addEventListener("pointerdown",aim);
+pic.addEventListener("pointerleave",()=>{hand=false});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(pic);
+let t0=0;
+function drift(t){
+ requestAnimationFrame(drift);
+ if(hand||!seen||!wanted||document.hidden||t-t0<33)return;t0=t;
+ const k=t/2600;lens={x:.5+.27*Math.sin(k),y:.45+.22*Math.sin(k*1.7)};loupe();
+}
+requestAnimationFrame(drift);
+img.onload=print;img.src=now.src;
+
+/* pasek na dole */
+const pages=[["top",1,"Pierwsza strona","Front page"],["mapa",2,"Mapa","Map"],["pocztowki",3,"Pocztówki","Postcards"],["tapety",4,"Tapety","Wallpapers"],["newsletter",5,"Prenumerata","Subscribe"],["o-stacji",6,"O stacji","About"]];
+const toc=$("kTocBox"),tocBtn=$("kToc");
+/* zgięcie */
+let tl=null,progress=0,tiltX=null,tiltY=null;
+const flatNeeded=()=>!wanted||!hasGsap||innerHeight<560;
+function fold(){
+ if(tl){tl.scrollTrigger.kill();tl.kill();tl=null}
+ if(hasGsap)gsap.set([kSheet,kBot,kCam,$("kShadeTop"),$("kShadeBot")],{clearProps:"all"});
+ const flat=flatNeeded();root.classList.toggle("k-flat",flat);
+ kBot.inert=false;
+ if(!flat){
+  const H=()=>kStage.clientHeight,mid=()=>innerWidth<=860?.48:.45;
+  tl=gsap.timeline({defaults:{ease:"power1.inOut"},scrollTrigger:{trigger:front,start:"top top",end:"bottom bottom",scrub:.5,invalidateOnRefresh:true,onUpdate:s=>{progress=s.progress;where()}}});
+  tl.fromTo(kSheet,{y:0,scale:1,rotationX:0,rotationZ:0},{y:()=>H()*(mid()/2-.5),scale:mid,rotationX:18,rotationZ:-5,duration:.21,immediateRender:false},.05)
+    .to(kSheet,{y:()=>-H()/2,duration:.44,immediateRender:false},.26)
+    .fromTo(kBot,{rotationX:-180,z:-2},{rotationX:0,z:0,duration:.44},.26)
+    .fromTo($("kShadeBot"),{opacity:.75},{opacity:0,duration:.44},.26)
+    .fromTo($("kShadeTop"),{opacity:0},{opacity:.28,duration:.2},.2)
+    .to($("kShadeTop"),{opacity:0,duration:.2},.62)
+    .to(kSheet,{rotationZ:2.5,rotationX:9,duration:.38,immediateRender:false},.32)
+    .to(kSheet,{y:()=>-H(),scale:1,rotationX:0,rotationZ:0,duration:.25,immediateRender:false},.7)
+    .to({},{duration:.05},.95);
+  tiltX=gsap.quickTo(kCam,"rotationY",{duration:.7,ease:"power2.out"});
+  tiltY=gsap.quickTo(kCam,"rotationX",{duration:.7,ease:"power2.out"});
+ }else progress=0;
+ fit();print();
+ if(hasGsap)ScrollTrigger.refresh();
+ where();
+}
+const endOfFold=()=>front.offsetTop+front.offsetHeight-kStage.offsetHeight;
+kStage.addEventListener("pointermove",e=>{
+ if(!tl||e.pointerType!=="mouse")return;
+ const lift=Math.sin(Math.PI*Math.min(1,Math.max(0,progress))),nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+ tiltX(nx*16*lift);tiltY(-ny*10*lift);
+});
+kStage.addEventListener("pointerleave",()=>{if(tl){tiltX(0);tiltY(0)}});
+$("kUnfold").addEventListener("click",()=>{
+ scrollTo({top:tl?endOfFold():kBot.getBoundingClientRect().top+scrollY,behavior:wanted?"smooth":"auto"});
+});
+/* klawiatura: fokus w dolnej połowie rozkłada arkusz */
+kBot.addEventListener("focusin",()=>{if(tl&&progress<.9)scrollTo({top:endOfFold(),behavior:"instant"})});
+/* przeglądarka potrafi przewinąć sam kadr do sfokusowanego elementu */
+kStage.addEventListener("scroll",()=>{kStage.scrollTop=0;kStage.scrollLeft=0});
+
+/* mapa rozkłada się jak w harmonijkę, zanim ruszy po pinezkach */
+const foldsBox=document.createElement("div");foldsBox.id="folds";foldsBox.setAttribute("aria-hidden","true");
+foldsBox.innerHTML='<div class="s"><div class="s"><div class="s"></div></div></div>';vp.appendChild(foldsBox);
+const strips=[...foldsBox.querySelectorAll(".s")];
+function unfoldMap(){
+ const vw=vp.clientWidth,vh=vp.clientHeight,w=Math.min(vw*.97,vh*.97/ASPECT),h=w*ASPECT;
+ const top=$("mapa").getBoundingClientRect().top,t=Math.min(1,Math.max(0,(innerHeight*.85-top)/(innerHeight*.85)));
+ const on=wanted&&t<.995&&step<=0;
+ foldsBox.hidden=!on;atlas.style.opacity=on?0:1;
+ if(!on)return;
+ const a=82*(1-t)*(1-t*.2);
+ Object.assign(foldsBox.style,{left:(vw-w)/2+"px",top:(vh-h)/2+"px",width:w+"px",height:h+"px",transform:`rotateX(${24*(1-t)}deg)`});
+ strips.forEach((s,i)=>{s.style.height=(i?100:100/3)+"%";s.style.backgroundSize=`${w}px ${h}px`;s.style.backgroundPosition=`0 ${-i*h/3}px`;s.style.transform=i?`rotateX(${i===1?-a*2+a:a*2}deg)`:`rotateX(${a}deg)`;s.style.filter=`brightness(${1-(i===1?.45:.1)*(a/82)})`});
+}
+
+function where(){
+ root.classList.toggle("k-folded",!!tl&&progress<.3);
+ let cur=pages[0];for(const p of pages){if($(p[0]).getBoundingClientRect().top<=innerHeight*.5)cur=p}
+ const l=L(),pl=l==="pl";
+ $("kWhere").textContent=`${pl?"Str.":"Page"} ${cur[1]} · ${pl?cur[2]:cur[3]}`;
+ const below=tl?progress>.5:kBot.getBoundingClientRect().top<innerHeight*.5;
+ $("kPos").textContent=below?(pl?"Pod zgięciem":"Below the fold"):(pl?"Nad zgięciem":"Above the fold");
+ $("kTick").style.width=Math.min(100,100*scrollY/Math.max(1,root.scrollHeight-innerHeight))+"%";
+}
+function barText(){
+ const l=L();
+ $("kMotion").textContent=l==="pl"?`Ruch: ${wanted?"wł.":"wył."}`:`Motion: ${wanted?"on":"off"}`;
+ $("kMotion").setAttribute("aria-pressed",String(wanted));
+ toc.innerHTML=pages.map(p=>`<a href="#${p[0]}">${l==="pl"?p[2]:p[3]}<b>${p[1]}</b></a>`).join("");
+ where();
+}
+const shut=()=>{toc.hidden=true;tocBtn.setAttribute("aria-expanded","false")};
+tocBtn.addEventListener("click",e=>{e.stopPropagation();toc.hidden=!toc.hidden;tocBtn.setAttribute("aria-expanded",String(!toc.hidden))});
+document.addEventListener("click",e=>{if(!toc.contains(e.target)||e.target.closest("a"))shut()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+$("kMotion").addEventListener("click",()=>{
+ const here=scrollY;
+ wanted=!wanted;try{localStorage.setItem("sa-motion",wanted?"on":"off")}catch(e){}
+ root.classList.toggle("k-still",!wanted);kTop.classList.remove("k-press");root.style.setProperty("--mis","0px");
+ fold();barText();unfoldMap();if(here<50)scrollTo({top:0,behavior:"instant"});
+});
+
+/* farba: rozjazd pasowania przy szybkim przewijaniu i nagłówki drukowane z bloków */
+let lastY=scrollY,mis=0,inkRaf=0;
+function settle(){mis*=.82;if(mis<.15){mis=0;inkRaf=0}else inkRaf=requestAnimationFrame(settle);root.style.setProperty("--mis",mis.toFixed(2)+"px")}
+addEventListener("scroll",()=>{
+ const d=Math.abs(scrollY-lastY);lastY=scrollY;
+ if(wanted){mis=Math.min(4,Math.max(mis,d/30));if(!inkRaf)inkRaf=requestAnimationFrame(settle)}
+ where();unfoldMap();
+},{passive:true});
+document.querySelectorAll(".sec h2").forEach(h=>h.classList.add("ink"));
+const inkWatch=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&wanted){e.target.classList.add("go");inkWatch.unobserve(e.target)}}),{threshold:.8});
+document.querySelectorAll(".sec h2.ink").forEach(h=>inkWatch.observe(h));
+
+addEventListener("sa:lang",()=>{fill1();barText()});
+let rw=innerWidth,rz=0;
+addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{
+ /* na telefonie pasek adresu zmienia samą wysokość: wtedy nie przebudowujemy */
+ if(innerWidth!==rw||root.classList.contains("k-flat")!==flatNeeded()){rw=innerWidth;fold()}else{fit();print()}
+ unfoldMap();
+},180)});
+
+root.classList.toggle("k-still",!wanted);
+fill1();barText();fold();unfoldMap();
+if(document.fonts){document.fonts.ready.then(()=>{fit();print()});document.fonts.addEventListener("loadingdone",()=>{fit();print()})}
+if(wanted&&scrollY<10&&!location.hash){
+ kTop.classList.add("k-press");
+ const done=()=>{if(!kTop.classList.contains("k-press"))return;kTop.classList.remove("k-press");fit();print()};
+ kTop.querySelector(".k-page").addEventListener("animationend",done);
+ addEventListener("scroll",done,{once:true,passive:true});setTimeout(done,1700);
+}
 }
 </script>
 </body>
