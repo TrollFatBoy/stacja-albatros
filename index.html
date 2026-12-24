@@ -417,6 +417,7 @@ footer{padding-bottom:calc(40px + var(--bar))!important}
 .nl form{display:flex;flex-wrap:wrap;gap:10px}
 .nl input{flex:1 1 220px;min-height:50px;border-radius:999px;border:2px solid var(--cream);background:var(--cream);color:var(--navy);padding:0 20px;font:16px Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
 .nl .msg{flex-basis:100%;margin:6px 0 0;min-height:1.5em;font-style:italic}
+.nl .note{flex-basis:100%;margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.85}
 @media(max-width:860px){.nl .wrap{grid-template-columns:1fr}}
 </style>
 <section class="sec nl" id="newsletter"><div class="wrap">
@@ -428,6 +429,7 @@ footer{padding-bottom:calc(40px + var(--bar))!important}
   <label for="email" class="sr" style="position:absolute;left:-9999px">E-mail</label>
   <input id="email" name="email" type="email" required placeholder="twoj@email.pl" autocomplete="email">
   <button class="btn fill" type="submit"><span lang="pl">Zapisz mnie</span><span lang="en">Sign me up</span></button>
+  <p class="note"><span lang="pl">Adres e-mail trafia do serwisu Buttondown i służy tylko do wysyłki tego listu. Wypiszesz się linkiem w stopce każdego listu. Kontakt w sprawie danych: <a href="mailto:stacjaalbatros@gmail.com" style="color:inherit;text-decoration:underline">stacjaalbatros@gmail.com</a>.</span><span lang="en">Your e-mail goes to Buttondown and is used only to send this letter. Unsubscribe any time via the link in every issue. Data questions: <a href="mailto:stacjaalbatros@gmail.com" style="color:inherit;text-decoration:underline">stacjaalbatros@gmail.com</a>.</span></p>
   <p class="msg" id="nlMsg" aria-live="polite"></p>
  </form>
 </div></section>
@@ -522,7 +524,7 @@ const TERAZ=Date.parse(new URLSearchParams(location.search).get("dzien")||"")||D
 const juz=od=>!od||Date.parse(od)<=TERAZ;
 document.querySelectorAll(".phones [data-od]").forEach(f=>{if(juz(f.dataset.od)){f.hidden=false;f.parentNode.firstElementChild.remove()}else f.remove()});
 const P=(window.POCZTOWKI||[]).filter(p=>juz(p.od)).map(p=>({...p,src:`img/p${String(p.n).padStart(2,"0")}.jpg`}));
-const NEWSLETTER_USER=""; /* nazwa konta Buttondown, np. "stacjaalbatros" */
+const NEWSLETTER_USER="stacjaalbatros"; /* nazwa konta Buttondown, np. "stacjaalbatros" */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L=()=>document.documentElement.dataset.lang||"pl";
 const pc=(p,lazy=true)=>`<img src="${p.src}" alt="${esc(p.pl)}" ${lazy?'loading="lazy"':''}><div class="cap" style="top:${p.bar}%"><strong><span lang="pl">${esc(p.pl)}</span><span lang="en">${esc(p.en)}</span></strong><em>No. ${p.n}</em></div>`;
